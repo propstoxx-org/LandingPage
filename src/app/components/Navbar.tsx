@@ -162,8 +162,8 @@ const Navbar = () => {
               <Image
                 src={getPublicAssetPath("/images/Propstoxx.png")}
                 alt="Propstoxx Advisors"
-                width={1600}
-                height={400}
+                width={500}
+                height={500}
                 
                 priority
               />

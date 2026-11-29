@@ -84,7 +84,7 @@ const router = useRouter();
 
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % slides.length);
-    }, 3000);
+    }, 1500);
 
     return () => window.clearInterval(timer);
   }, [paused]);
@@ -197,7 +197,7 @@ const router = useRouter();
               <span>Smart property discovery</span>
             </div>
 
-            <div className="phone">
+            <div className={`phone phone-tilt-${active}`}>
               <div className="phone-top">
                 <span className="phone-time">9:41</span>
                 <span className="phone-camera" />

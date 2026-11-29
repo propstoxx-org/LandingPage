@@ -857,20 +857,52 @@
     transition-duration: 0.01ms !important;
   }
 }
-/* Updated phone mockup: angled iPhone-style frame from the reference images */
+/* Updated phone mockup: solid 3D body, rotates only on the Y axis */
 .phone {
+  position: relative;
   width: clamp(220px, 24vw, 270px);
   height: 540px;
   min-height: 0;
   padding: 8px;
-  overflow: hidden;
-  border: 6px solid #101115;
+  overflow: visible;
+  border: 10px solid #0d101b ;
   border-radius: 48px;
   background: #f6f7fb;
-  transform: rotate(-4deg);
-  box-shadow:
-    0 25px 55px rgba(0, 0, 0, 0.45),
-    0 0 0 2px rgba(255, 255, 255, 0.14);
+  animation: none;
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateY(-12deg);
+  transition: transform 0.7s ease;
+ box-shadow:
+    /* inner black glass edge around the screen */
+    inset 0 0 0 3px #050507,
+    inset 0 0 10px rgba(0, 0, 0, 0.25),
+    /* outer bevel: bright rim, then dark rim */
+    0 0 0 2px rgba(255, 255, 255, 0.28),
+    0 0 0 3px #0b0c0f,
+    /* ground shadow */
+    0 35px 60px rgba(81, 79, 79, 0.65);
+
+}
+
+/* Phone thickness: two slabs stacked behind the front face */
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 48px;
+  pointer-events: none;
+}
+
+.phone::before {
+  transform: translateZ(-7px);
+  background: linear-gradient(90deg, #e4e5eb, #15161b 50%, #3a3b44);
+}
+
+.phone::after {
+  transform: translateZ(-14px);
+  background: #0b0c0f;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5);
 }
 
 .phone-top {
@@ -886,8 +918,23 @@
 }
 
 .phone-content {
+  position: relative;
   height: calc(100% - 48px);
   overflow: hidden;
+}
+
+/* Soft glass glare on the screen */
+.phone-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 35%
+  );
 }
 
 .phone-home-indicator {
@@ -897,14 +944,7 @@
   transform: translateX(-50%);
 }
 
-@keyframes phoneEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(25px) rotate(-4deg) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(-4deg) scale(1);
-  }
-}
+/* Y-axis rotation only, per slide */
+.phone-tilt-0 { transform: perspective(1200px) rotateY(-20deg); }
+.phone-tilt-1 { transform: perspective(1200px) rotateY(15deg); }
+.phone-tilt-2 { transform: perspective(1200px) rotateY(-5deg); }

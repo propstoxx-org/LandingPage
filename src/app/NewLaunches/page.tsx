@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
-import PropertyCard from "../components/PropertyCard";
+import PropertyCard from "../Cards/PropertyCard";
 import { getPopularProjects } from "../service/projectApi";
 import styles from "./page.module.css";
 

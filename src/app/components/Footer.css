@@ -1,19 +1,16 @@
 
 .footer {
   width: 100%;
-  background: rgba(182, 179, 179, 0.78);
+  background: rgba(250, 246, 246, 0.78);
   color: black;
   padding: 75px 8% 0;
   box-sizing: border-box;
 }
-.logo-mark {
+.footer .logo-mark {
   display: inline-flex;
   transition: transform 0.25s ease;
 }
 
-.logo:hover .logo-mark {
-  transform: rotate(-6deg);
-}
 /* Main Footer */
 
 .footer-container {
@@ -37,7 +34,7 @@ border-color:transparent;
 }
 
 /* full logo (mark + "Propstoxx Advisors"): height is set, width follows the image */
-.logo-mark {
+.footer .logo-mark {
   display: inline-flex;
   align-items: center;
   height: 54px;
@@ -45,13 +42,19 @@ border-color:transparent;
   transition: transform 0.25s ease;
 }
 
-.logo-mark img {
+.footer .logo-mark img {
   display: block;
   width: auto;
   height: 100%;
   max-width: none;
   border-color: transparent;
   object-fit: contain;
+
+  /* 1. lift the off-white background to pure white */
+  filter: brightness(1.15);
+
+  /* 2. pure white x footer colour = exactly the footer colour */
+  mix-blend-mode: multiply;
 }
 
 .footer-brand p {

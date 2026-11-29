@@ -1,5 +1,4 @@
 /* ==================== Tokens ==================== */
-
 :root {
   --nav-red: #b01e2f;
   --nav-red-deep: #8e1625;
@@ -55,7 +54,7 @@
   top: 0;
   z-index: 1001;
   width: 100%;
-  background: rgba(255, 255, 255, 0.98);
+  background: rgba(255, 255, 255, 1);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--nav-line);
@@ -92,10 +91,12 @@
 .logo-mark {
   display: inline-flex;
   align-items: center;
-  border-radius: transparent;
+  flex: none;
   height: 54px;
-  transform-origin: left center;
-  transition: transform 0.25s ease;
+  transform: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .logo-mark img {
@@ -103,12 +104,14 @@
   width: auto;
   height: 100%;
   max-width: none;
+  border-color: transparent;
   object-fit: contain;
+  filter: brightness(1.15);
+
+  /* pure white x navbar colour = exactly the navbar colour */
+  mix-blend-mode: multiply;
 }
 
-.logo:hover .logo-mark {
-  transform: scale(1.03);
-}
 
 .logo-text {
   color: var(--nav-ink);
