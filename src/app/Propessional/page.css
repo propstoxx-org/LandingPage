@@ -258,7 +258,7 @@
 ==================================================================== */
 
 .phone {
-  --phone-bezel: #0d101b;
+  --phone-bezel: #222226;
   --phone-screen: #f6f7fb;
   --phone-ink: #161821;
   --phone-muted: #6b7080;
@@ -270,7 +270,7 @@
   height: 540px;
   padding: 8px;
   overflow: visible;
-  border: 10px solid var(--phone-bezel);
+  border: 12px solid var(--phone-bezel);
   border-radius: 48px;
   background: var(--phone-screen);
   color: var(--phone-ink);
@@ -283,8 +283,8 @@
     inset 0 0 0 3px #050507,
     inset 0 0 10px rgba(0, 0, 0, 0.25),
     /* outer bevel: bright rim, then dark rim */
-    0 0 0 2px rgba(255, 255, 255, 0.28),
-    0 0 0 3px #0b0c0f,
+    0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 0 0 2px #0b0c0f,
     /* ground shadow */
     0 35px 60px rgba(0, 0, 0, 0.6);
 }
