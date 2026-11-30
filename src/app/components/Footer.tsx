@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="footer-brand">
           <Link href="/" className="logo-mark">
             <Image
-              src={getPublicAssetPath("/images/Propstoxx1.png")}
+              src={getPublicAssetPath("/images/Propstoxx.png")}
               alt="Propstoxx Advisors"
               width={500}
               height={500}

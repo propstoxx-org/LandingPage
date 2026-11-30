@@ -48,7 +48,7 @@ function getServerScrollSnapshot() {
 /* -------------------- Data -------------------- */
 
 const NAV_LINKS = [
-  { name: "Projects", path: "/Projects" },
+  { name: "Featured Projects", path: "/FeaturedProjects" },
   { name: "New Launches", path: "/NewLaunches" },
   { name: "How it's different", path: "/Different" },
   { name: "A clearer view", path: "/View" },
@@ -141,16 +141,6 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Announcement strip */}
-      
-      <div className="topbar">
-        <p>
-          <ShieldIcon />
-          <span>No phone number on this site</span>
-          </p>
-       
-      </div>
-    
       {/* Main navbar */}
       <nav
         className={`navbar ${scrolled ? "is-scrolled" : ""}`}

@@ -18,7 +18,6 @@ const slides = [
     highlight: "a private ID.",
     description:
       "Explore projects and connect with developers securely using your private ID, not your phone number.",
-    tag: "PRIVATE PROPERTY DISCOVERY",
     phoneTitle: "Discover properties",
     phoneDescription: "Find projects that match your lifestyle.",
   },
@@ -29,7 +28,6 @@ const slides = [
     highlight: "Choose better.",
     description:
       "Compare properties side by side. Understand pricing, location, amenities and important project details.",
-    tag: "SMART PROPERTY COMPARISON",
     phoneTitle: "Compare projects",
     phoneDescription: "See the important differences clearly.",
   },
@@ -40,7 +38,7 @@ const slides = [
     highlight: "you saw.",
     description:
       "Keep track of the price you viewed while you take your time to make a confident property decision.",
-    tag: "PRICE TRANSPARENCY",
+   
     phoneTitle: "Your price is saved",
     phoneDescription: "Review your selected property with confidence.",
   },
@@ -105,10 +103,7 @@ const router = useRouter();
         <div className="hero-inner">
           {/* LEFT CONTENT */}
           <div className="carousel-left" key={currentSlide.number}>
-            <div className="trust-label">
-              <ShieldCheck size={17} />
-              <span>PROPERTY DISCOVERY, REIMAGINED</span>
-            </div>
+            
 
             <p className="slide-label">
               {currentSlide.number} / 03
@@ -192,10 +187,7 @@ const router = useRouter();
           <div className="carousel-right">
             <div className="phone-glow" />
 
-            <div className="floating-tag">
-              <ShieldCheck size={16} />
-              <span>Smart property discovery</span>
-            </div>
+           
 
             <div className={`phone phone-tilt-${active}`}>
               <div className="phone-top">
@@ -291,10 +283,7 @@ const router = useRouter();
               <div className="phone-home-indicator" />
             </div>
 
-            <div className="floating-caption">
-              <span className="caption-dot" />
-              {currentSlide.tag}
-            </div>
+            
           </div>
         </div>
       </section>

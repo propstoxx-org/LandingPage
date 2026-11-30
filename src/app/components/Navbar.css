@@ -10,8 +10,6 @@
   --nav-h: 68px;
 }
 
-.topbar,
-.topbar *,
 .navbar,
 .navbar *,
 .navbar *::before,
@@ -20,32 +18,6 @@
   box-sizing: border-box;
 }
 
-/* ==================== Announcement strip ==================== */
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  min-height: 30px;
-  /* line the text up with the logo's left edge */
-  padding: 6px max(24px, calc((100% - 1240px) / 2 + 24px));
-  color: var(--nav-cream);
-  background: var(--nav-ink);
-  font-size: 12.5px;
-  letter-spacing: 0.02em;
-}
-
-.topbar p {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin:0px;
-}
-
-.topbar svg {
-  flex: none;
-  color: #e8a0a8;
-}
 
 /* ==================== Navbar shell ==================== */
 

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import PropertyCard from "../Cards/PropertyCard";
-import { getPopularProjects } from "../service/projectApi";
+import { getPopularProjects } from "../service/PrpertyServices";
 import styles from "./page.module.css";
 
 type PopularProject = {

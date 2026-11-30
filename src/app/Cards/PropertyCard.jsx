@@ -2,7 +2,9 @@
 
 import { useState, useRef, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
+import { useFavourites } from "../context/FavouritesContext";
 import "./PropertyCard.css";
+import "./PropertyCard.favourite.css";
 
 /* ==================== Data Normalization & Security ==================== */
 
@@ -486,14 +488,133 @@ function Icon({ name, size = 16 }) {
           <polyline points="20 6 9 17 4 12" />
         </svg>
       );
+    case "heart":
+      return (
+        <svg {...props}>
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+        </svg>
+      );
     default:
       return null;
   }
 }
 
+/* ==================== Favourite Button ==================== */
+
+function FavouriteButton({ property, variant = "overlay" }) {
+  const { isFavourite, toggleFavourite } = useFavourites();
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const projectId =
+    property?.id ??
+    property?._id ??
+    property?.projectId ??
+    property?.project_id ??
+    property?.uuid ??
+    property?.slug;
+
+  const hasId = !isEmpty(projectId);
+
+  useEffect(() => {
+    if (!hasId) {
+      console.warn(
+        "FavouriteButton: no id found on project. Available keys:",
+        Object.keys(property || {})
+      );
+    }
+  }, [hasId, property]);
+
+  const fav = hasId ? isFavourite(projectId) : false;
+
+  function showMessage(text) {
+    setMessage(text);
+    setTimeout(() => setMessage(""), 3000);
+  }
+
+  async function handleClick(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    console.log("[Favourite] clicked, id =", projectId, "busy =", busy);
+
+    if (!hasId) {
+      showMessage("Project id missing");
+      return;
+    }
+    if (busy) return;
+
+    setBusy(true);
+    try {
+      // calls setFavouriteProject / removeFavouriteProject under the hood
+      await toggleFavourite(projectId);
+      console.log("[Favourite] success");
+    } catch (error) {
+      const status = error?.response?.status;
+      console.log(
+        "[Favourite] failed. status:",
+        status,
+        "response:",
+        error?.response?.data,
+        "error:",
+        error
+      );
+
+      if (error?.message === "NOT_LOGGED_IN" || status === 401) {
+        showMessage("Please log in to save favourites");
+        // or redirect to login / open your login modal here
+      } else if (status) {
+        showMessage(`Request failed (${status})`);
+      } else {
+        showMessage("Network error, check API URL / CORS");
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        className={`pc2-fav-btn pc2-fav-${variant} ${fav ? "is-active" : ""}`}
+        onClick={handleClick}
+        aria-busy={busy}
+        aria-pressed={fav}
+        aria-label={fav ? "Remove from favourites" : "Add to favourites"}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill={fav ? "currentColor" : "none"}
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+        </svg>
+      </button>
+
+      {message && (
+        <span className={`pc2-fav-msg pc2-fav-msg-${variant}`} role="status">
+          {message}
+        </span>
+      )}
+    </>
+  );
+}
+
 /* ==================== Reusable Story-Bar Image Slider ==================== */
 
-export function ImageSlider({ images = [], alt = "Property", className = "", badge = null }) {
+export function ImageSlider({
+  images = [],
+  alt = "Property",
+  className = "",
+  badge = null,
+  topAction = null,
+}) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [failedUrls, setFailedUrls] = useState(() => new Set());
   const touchStart = useRef(null);
@@ -569,7 +690,7 @@ export function ImageSlider({ images = [], alt = "Property", className = "", bad
 
   return (
     <div
-      className={`pc2-slider ${totalImages > 1 ? "has-controls" : ""} ${className}`.trim()}
+      className={`pc2-slider ${totalImages > 1 ? "has-controls" : ""} ${topAction ? "has-action" : ""} ${className}`.trim()}
       role="region"
       aria-roledescription="carousel"
       aria-label={`${alt} gallery`}
@@ -608,6 +729,8 @@ export function ImageSlider({ images = [], alt = "Property", className = "", bad
           {badge}
         </span>
       )}
+
+      {topAction}
 
       {totalImages > 1 && (
         <>
@@ -717,6 +840,7 @@ export function PropertyOverview({ property, onViewDetails }) {
             images={images}
             alt={name || "Property"}
             badge={heroBadge}
+            topAction={<FavouriteButton property={property} />}
           />
         </div>
 
@@ -967,6 +1091,7 @@ export function PropertyDetails({ property, onBack }) {
             <span>Back</span>
           </button>
           <span className="pc2-topbar-title">{name || "Project Details"}</span>
+          <FavouriteButton property={property} variant="inline" />
         </header>
       )}
 

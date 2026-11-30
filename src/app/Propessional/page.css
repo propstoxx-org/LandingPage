@@ -35,21 +35,7 @@
   box-shadow:
     0 10px 30px rgba(0, 0, 0, 0.3);
 }
-.hero-search {
-  width: 100%;
-  max-width: 650px;
-}
 
-.hero-search h1 {
-  color: #fff;
-  font-size: 25px;
-  margin-bottom: 18px;
-  font-weight: 700;
-}
-
-.hero-search > * {
-  width: 100%;
-}
 .professional-page {
   width: 100%;
   overflow: hidden;
@@ -132,25 +118,6 @@
   animation: contentEnter 0.7s ease both;
 }
 
-.trust-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 15px;
-  margin-bottom: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.17);
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #f8dadd;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 1.3px;
-}
-
-.trust-label svg {
-  color: #ff7a83;
-}
-
 .slide-label {
   display: flex;
   align-items: center;
@@ -201,29 +168,6 @@
 .hero-benefit svg {
   flex-shrink: 0;
   color: #ff858e;
-}
-
-
-
-.hero-search {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  max-width: 720px;
-  margin-top: 30px;
-  color: #172033;
-}
-
-
-.hero-search > * {
-  width: 100%;
-  max-width: 100%;
-}
-
-.hero-search input,
-.hero-search select,
-.hero-search button {
-  max-width: 100%;
 }
 
 .carousel-bottom {
@@ -287,7 +231,7 @@
 }
 
 /* ================================
-   RIGHT PHONE MOCKUP
+   RIGHT SIDE (phone wrapper)
 ================================ */
 
 .carousel-right {
@@ -307,110 +251,220 @@
   filter: blur(75px);
 }
 
+/* ====================================================================
+   PHONE MOCKUP
+   Solid 3D body, thick dark bezel, pill island, light screen.
+   Rotates only on the Y axis (one tilt class per slide).
+==================================================================== */
+
 .phone {
+  --phone-bezel: #0d101b;
+  --phone-screen: #f6f7fb;
+  --phone-ink: #161821;
+  --phone-muted: #6b7080;
+  --phone-accent: #a31e2d;
+
   position: relative;
   z-index: 2;
-  width: 300px;
-  min-height: 520px;
-  padding: 10px;
-  border: 7px solid #343034;
-  border-radius: 40px;
-  background: #fff;
-  color: #171717;
+  width: clamp(230px, 24vw, 270px);
+  height: 540px;
+  padding: 8px;
+  overflow: visible;
+  border: 10px solid var(--phone-bezel);
+  border-radius: 48px;
+  background: var(--phone-screen);
+  color: var(--phone-ink);
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateY(-12deg);
+  transition: transform 0.7s ease;
+  will-change: transform;
   box-shadow:
-    0 35px 90px rgba(0, 0, 0, 0.45),
-    0 0 0 2px rgba(255, 255, 255, 0.12);
-  animation: phoneEntrance 0.8s ease both;
+    /* black glass edge around the screen */
+    inset 0 0 0 3px #050507,
+    inset 0 0 10px rgba(0, 0, 0, 0.25),
+    /* outer bevel: bright rim, then dark rim */
+    0 0 0 2px rgba(255, 255, 255, 0.28),
+    0 0 0 3px #0b0c0f,
+    /* ground shadow */
+    0 35px 60px rgba(0, 0, 0, 0.6);
 }
+
+/* Phone thickness: two slabs stacked behind the front face */
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 48px;
+  pointer-events: none;
+}
+
+.phone::before {
+  transform: translateZ(-7px);
+  background: linear-gradient(90deg, #e4e5eb, #15161b 50%, #3a3b44);
+}
+
+.phone::after {
+  transform: translateZ(-14px);
+  background: #0b0c0f;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Y-axis rotation only, per slide */
+.phone-tilt-0 { transform: perspective(1200px) rotateY(-20deg); }
+.phone-tilt-1 { transform: perspective(1200px) rotateY(15deg); }
+.phone-tilt-2 { transform: perspective(1200px) rotateY(-5deg); }
+
+/* ---------- Status bar + island ---------- */
 
 .phone-top {
   position: relative;
-  height: 27px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
-  color: #171717;
+  padding: 0 14px;
+  color: var(--phone-ink);
   font-size: 10px;
   font-weight: 700;
 }
 
+.phone-status {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
 .phone-camera {
   position: absolute;
-  top: 2px;
+  top: 5px;
   left: 50%;
-  width: 70px;
-  height: 17px;
+  width: 88px;
+  height: 22px;
   border-radius: 20px;
-  background: #171717;
+  background: #050507;
   transform: translateX(-50%);
 }
 
-.phone-content {
-  padding: 17px 10px 15px;
+/* tiny lens inside the island */
+.phone-camera::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2b3350, #0a0c14 70%);
+  transform: translateY(-50%);
 }
+
+/* ---------- Screen ---------- */
+
+.phone-content {
+  position: relative;
+  height: calc(100% - 52px);
+  padding: 14px 8px 0;
+  overflow: hidden;
+}
+
+/* soft glass glare on the screen */
+.phone-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 35%
+  );
+}
+
+.phone-home-indicator {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 90px;
+  height: 4px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--phone-ink);
+  transform: translateX(-50%);
+}
+
+/* ---------- Header ---------- */
 
 .phone-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .phone-small {
-  margin-bottom: 8px;
-  color: #a32b38;
+  margin-bottom: 6px;
+  color: var(--phone-accent);
   font-size: 8px;
   font-weight: 800;
   letter-spacing: 1px;
 }
 
 .phone-header h3 {
-  color: #1b1b1b;
+  color: var(--phone-ink);
   font-size: 19px;
-  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .phone-header p:last-child {
-  margin-top: 7px;
-  color: #777;
-  font-size: 10px;
-  line-height: 1.5;
+  margin-top: 5px;
+  color: var(--phone-muted);
+  font-size: 10.5px;
+  line-height: 1.45;
 }
 
 .phone-avatar {
   display: flex;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #8f1827;
+  background: linear-gradient(135deg, #a31e2d, #6f1420);
   color: #fff;
   font-size: 13px;
   font-weight: 800;
 }
 
-/* ================================
-   PHONE PROJECT CARDS
-================================ */
+/* ---------- White "cards" on the light screen ---------- */
+
+.phone-project,
+.compare-content,
+.price-lock-content {
+  background: #fff;
+  border: 0;
+  border-radius: 16px;
+  box-shadow:
+    0 6px 18px rgba(23, 24, 40, 0.07),
+    0 1px 2px rgba(23, 24, 40, 0.05);
+}
+
+/* ---------- Slide 1: project list ---------- */
 
 .phone-project-list {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 12px;
 }
 
 .phone-project {
   display: flex;
   gap: 10px;
   padding: 10px;
-  border: 1px solid #eee;
-  border-radius: 13px;
-  background: #fff;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.04);
 }
 
 .project-image {
@@ -420,7 +474,7 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
+  border-radius: 11px;
   background: linear-gradient(135deg, #f4dfe2, #e9b9c0);
   font-size: 30px;
 }
@@ -434,41 +488,36 @@
 }
 
 .project-info h4 {
-  color: #222;
+  color: var(--phone-ink);
   font-size: 11px;
   font-weight: 800;
 }
 
 .project-info p {
-  color: #777;
+  color: var(--phone-muted);
   font-size: 9px;
 }
 
 .project-info strong {
-  color: #a31e2d;
+  color: var(--phone-accent);
   font-size: 11px;
 }
 
 .phone-bottom-note {
-  margin-top: 10px;
+  margin-top: 4px;
   padding: 13px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff0f1;
-  color: #a31e2d;
+  color: var(--phone-accent);
   font-size: 10px;
   font-weight: 700;
   text-align: center;
 }
 
-/* ================================
-   PHONE COMPARE CONTENT
-================================ */
+/* ---------- Slide 2: compare ---------- */
 
 .compare-content {
-  padding: 10px;
-  border: 1px solid #eee;
-  border-radius: 14px;
-  background: #fff;
+  padding: 8px 10px 10px;
 }
 
 .compare-heading,
@@ -477,40 +526,38 @@
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding: 12px 5px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #eceef4;
   text-align: center;
 }
 
 .compare-heading {
-  color: #a31e2d;
+  color: var(--phone-accent);
   font-size: 9px;
   font-weight: 800;
+  letter-spacing: 0.5px;
 }
 
 .compare-row {
-  color: #333;
-  font-size: 10px;
+  color: var(--phone-ink);
+  font-size: 10.5px;
+  font-weight: 700;
 }
 
 .compare-footer {
   margin-top: 12px;
   padding: 12px 5px;
-  border-radius: 9px;
+  border-radius: 12px;
   background: #fff0f1;
-  color: #a31e2d;
+  color: var(--phone-accent);
   font-size: 10px;
   font-weight: 700;
   text-align: center;
 }
 
-/* ================================
-   PHONE PRICE LOCK
-================================ */
+/* ---------- Slide 3: price lock ---------- */
 
 .price-lock-content {
   padding: 18px 12px;
-  border: 1px solid #eee;
-  border-radius: 15px;
   text-align: center;
 }
 
@@ -527,7 +574,7 @@
 }
 
 .lock-small {
-  color: #888;
+  color: var(--phone-muted);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -535,8 +582,10 @@
 
 .price-lock-content h2 {
   margin: 10px 0;
-  color: #a31e2d;
+  color: var(--phone-accent);
   font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .lock-success {
@@ -555,57 +604,66 @@
   gap: 6px;
   margin-top: 22px;
   padding: 13px;
-  border-radius: 10px;
-  background: #f8f8f8;
+  border-radius: 12px;
+  background: var(--phone-screen);
   text-align: left;
 }
 
 .lock-details span {
-  color: #888;
+  color: var(--phone-muted);
   font-size: 9px;
 }
 
 .lock-details strong {
   margin-bottom: 7px;
-  color: #222;
+  color: var(--phone-ink);
   font-size: 11px;
 }
 
 .lock-button {
   margin-top: 18px;
   padding: 12px;
-  border-radius: 9px;
-  background: #a31e2d;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a31e2d, #6f1420);
   color: #fff;
   font-size: 10px;
   font-weight: 700;
 }
 
 /* ================================
-   FLOATING LABELS
+   PHONE: RESPONSIVE SIZES
 ================================ */
 
-.floating-tag {
-  position: absolute;
-  z-index: 3;
-  top: 85px;
-  right: -10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 13px 17px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  backdrop-filter: blur(15px);
+@media (max-width: 1050px) {
+  .phone {
+    width: clamp(220px, 28vw, 260px);
+    height: 520px;
+  }
 }
 
-.floating-tag svg {
-  color: #ff929a;
+@media (max-width: 760px) {
+  .phone {
+    width: 270px;
+    height: 530px;
+  }
 }
+
+@media (max-width: 480px) {
+  .phone {
+    width: 250px;
+    height: 500px;
+  }
+}
+
+@media (max-width: 350px) {
+  .phone {
+    width: 230px;
+  }
+}
+
+/* ================================
+   FLOATING LABELS
+================================ */
 
 .floating-caption {
   position: absolute;
@@ -614,7 +672,6 @@
   left: -15px;
   display: flex;
   align-items: center;
-  gap: 9px;
   padding: 13px 17px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
@@ -624,22 +681,6 @@
   font-weight: 700;
   letter-spacing: 1px;
   backdrop-filter: blur(12px);
-}
-
-.caption-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #f15d69;
-  box-shadow: 0 0 12px #f15d69;
-}
-
-.phone-home-indicator {
-  width: 90px;
-  height: 4px;
-  margin: 10px auto 0;
-  border-radius: 10px;
-  background: #222;
 }
 
 /* ================================
@@ -655,18 +696,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes phoneEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(25px) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
   }
 }
 
@@ -686,15 +715,6 @@
 
   .carousel-left h1 {
     font-size: clamp(40px, 5.5vw, 58px);
-  }
-
-  .phone {
-    width: 270px;
-    min-height: 500px;
-  }
-
-  .floating-tag {
-    right: -5px;
   }
 }
 
@@ -726,20 +746,8 @@
     font-size: 15px;
   }
 
-  .hero-search {
-    max-width: 100%;
-  }
-
   .carousel-right {
     min-height: 510px;
-  }
-
-  .phone {
-    width: 280px;
-  }
-
-  .floating-tag {
-    right: 5%;
   }
 
   .floating-caption {
@@ -754,12 +762,6 @@
 @media (max-width: 480px) {
   .carousel-section {
     padding: 42px 18px 35px;
-  }
-
-  .trust-label {
-    margin-bottom: 25px;
-    padding: 9px 12px;
-    font-size: 9px;
   }
 
   .slide-label {
@@ -783,10 +785,6 @@
     line-height: 1.5;
   }
 
-  .hero-search {
-    margin-top: 24px;
-  }
-
   .carousel-bottom {
     margin-top: 25px;
   }
@@ -798,18 +796,6 @@
 
   .carousel-right {
     min-height: 470px;
-  }
-
-  .phone {
-    width: 260px;
-    min-height: 480px;
-  }
-
-  .floating-tag {
-    top: 35px;
-    right: 0;
-    padding: 10px 12px;
-    font-size: 9px;
   }
 
   .floating-caption {
@@ -827,10 +813,6 @@
 @media (max-width: 350px) {
   .carousel-left h1 {
     font-size: 34px;
-  }
-
-  .phone {
-    width: 240px;
   }
 
   .carousel-buttons {
@@ -857,94 +839,3 @@
     transition-duration: 0.01ms !important;
   }
 }
-/* Updated phone mockup: solid 3D body, rotates only on the Y axis */
-.phone {
-  position: relative;
-  width: clamp(220px, 24vw, 270px);
-  height: 540px;
-  min-height: 0;
-  padding: 8px;
-  overflow: visible;
-  border: 10px solid #0d101b ;
-  border-radius: 48px;
-  background: #f6f7fb;
-  animation: none;
-  transform-style: preserve-3d;
-  transform: perspective(1200px) rotateY(-12deg);
-  transition: transform 0.7s ease;
- box-shadow:
-    /* inner black glass edge around the screen */
-    inset 0 0 0 3px #050507,
-    inset 0 0 10px rgba(0, 0, 0, 0.25),
-    /* outer bevel: bright rim, then dark rim */
-    0 0 0 2px rgba(255, 255, 255, 0.28),
-    0 0 0 3px #0b0c0f,
-    /* ground shadow */
-    0 35px 60px rgba(81, 79, 79, 0.65);
-
-}
-
-/* Phone thickness: two slabs stacked behind the front face */
-.phone::before,
-.phone::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 48px;
-  pointer-events: none;
-}
-
-.phone::before {
-  transform: translateZ(-7px);
-  background: linear-gradient(90deg, #e4e5eb, #15161b 50%, #3a3b44);
-}
-
-.phone::after {
-  transform: translateZ(-14px);
-  background: #0b0c0f;
-  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5);
-}
-
-.phone-top {
-  height: 34px;
-  padding: 0 12px;
-}
-
-.phone-camera {
-  top: 5px;
-  width: 88px;
-  height: 22px;
-  border-radius: 20px;
-}
-
-.phone-content {
-  position: relative;
-  height: calc(100% - 48px);
-  overflow: hidden;
-}
-
-/* Soft glass glare on the screen */
-.phone-content::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0) 35%
-  );
-}
-
-.phone-home-indicator {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* Y-axis rotation only, per slide */
-.phone-tilt-0 { transform: perspective(1200px) rotateY(-20deg); }
-.phone-tilt-1 { transform: perspective(1200px) rotateY(15deg); }
-.phone-tilt-2 { transform: perspective(1200px) rotateY(-5deg); }
