@@ -65,7 +65,7 @@ export default function ProfessionalPage() {
 const router = useRouter();
 
   const handleOrder = () => {
-    router.push('/NewLaunches');
+    router.push('/FeaturedProjects/');
   };
   const nextSlide = () => {
     setActive((current) => (current + 1) % slides.length);
