@@ -19,8 +19,4 @@ html {
   scroll-behavior: smooth;
 }
 
-.site-main {
-  flex: 1 0 auto;
-  width: 100%;
-}
-
+/* Remove borders from all images and their direct wrappers */

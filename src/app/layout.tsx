@@ -18,9 +18,12 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production"
+    ? "https://indreshyadav003.github.io"
+    : "http://localhost:3000");
 
-const LOGO = getPublicAssetPath("/images/Propstoxx1.png");
+const LOGO = getPublicAssetPath("/images/Propstoxx-logo.png");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -44,8 +47,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: LOGO,
-        width: 500,
-        height: 500,
+        width: 700,
+        height: 700,
         alt: "Propstoxx Logo",
       },
     ],
