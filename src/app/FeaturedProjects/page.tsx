@@ -5,7 +5,7 @@ import axios from "axios";
 import PropertyCard from "../Cards/PropertyCard";
 import { getFeaturedProjects } from "../service/PrpertyServices";
 import styles from "./page.module.css";
-
+import PropertiesLoading from "../components/PropertiesLoading";
 type PopularProject = {
   id?: string | number;
   [key: string]: unknown;
@@ -58,9 +58,7 @@ export default function PopularProjects() {
     loadProjects();
   }, []);
 
-  if (loading) {
-    return <p className={styles["popular-projects"]}>Loading properties...</p>;
-  }
+  if (loading) return <PropertiesLoading count={6} />;
 
   if (error) {
     return (

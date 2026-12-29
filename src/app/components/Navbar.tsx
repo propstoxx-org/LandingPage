@@ -4,11 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { getPublicAssetPath } from "../lib/publicAssetPath";
+import {
+  AUTH_CHANGE_EVENT,
+  AUTH_SESSION_EXPIRED_EVENT,
+  notifyAuthChanged,
+} from "../lib/authEvents";
+import { clearAuthToken } from "../lib/authStorage";
 import LoginModal from "./LoginModal";
 import "./Navbar.css";
 /* -------------------- External stores (auth + scroll) -------------------- */
-
-const AUTH_CHANGE_EVENT = "auth-state-change";
 
 function subscribeToAuthChanges(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -26,10 +30,6 @@ function getAuthSnapshot() {
 
 function getServerAuthSnapshot() {
   return false;
-}
-
-function notifyAuthChanged() {
-  window.dispatchEvent(new Event(AUTH_CHANGE_EVENT));
 }
 
 function subscribeToScroll(callback: () => void) {
@@ -52,6 +52,8 @@ const NAV_LINKS = [
   { name: "New Launches", path: "/NewLaunches" },
   { name: "How it's different", path: "/Different" },
   { name: "A clearer view", path: "/View" },
+  { name: "About Us", path: "/AboutUs" },
+  { name: "Constact Us", path: "ConstactUs" },
 ];
 
 const DESKTOP_QUERY = "(min-width: 961px)";
@@ -95,6 +97,22 @@ const Navbar = () => {
     getServerScrollSnapshot
   );
 
+  useEffect(() => {
+    const handleSessionExpired = () => {
+      clearAuthToken();
+      notifyAuthChanged();
+      setMenuOpen(false);
+      setShowLogin(true);
+    };
+
+    window.addEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
+    return () =>
+      window.removeEventListener(
+        AUTH_SESSION_EXPIRED_EVENT,
+        handleSessionExpired
+      );
+  }, []);
+
   /* Mobile menu: lock page scroll, close on Escape or when resized to desktop */
   useEffect(() => {
     if (!menuOpen) return;
@@ -121,7 +139,7 @@ const Navbar = () => {
   }, [menuOpen]);
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
+    clearAuthToken();
     notifyAuthChanged();
     setMenuOpen(false);
     router.push("/");
@@ -154,7 +172,7 @@ const Navbar = () => {
                 alt="Propstoxx Advisors"
                 width={500}
                 height={500}
-                
+              
                 priority
               />
             </span>

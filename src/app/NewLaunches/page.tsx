@@ -1,21 +1,18 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import axios from "axios";
 import PropertyCard from "../Cards/PropertyCard";
 import { getPopularProjects } from "../service/PrpertyServices";
 import styles from "./page.module.css";
-
+import PropertiesLoading from "../components/PropertiesLoading";
 type PopularProject = {
   id?: string | number;
   [key: string]: unknown;
 };
-
 export default function PopularProjects() {
   const [projects, setProjects] = useState<PopularProject[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
   useEffect(() => {
     async function loadProjects() {
       try {
@@ -58,9 +55,7 @@ export default function PopularProjects() {
     loadProjects();
   }, []);
 
-  if (loading) {
-    return <p className={styles["popular-projects"]}>Loading properties...</p>;
-  }
+   if (loading) return <PropertiesLoading count={6} />;
 
   if (error) {
     return (

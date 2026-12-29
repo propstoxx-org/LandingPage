@@ -142,16 +142,7 @@ const router = useRouter();
                   />
                 ))}
               </div>
-            <button className="viewButton"
-  onClick={handleOrder}
-  >
-  <span >
-    Explore Property
-    <span >
-      →
-    </span>
-  </span>
-</button>
+           
               <div className="carousel-buttons">
                 <button
                   type="button"

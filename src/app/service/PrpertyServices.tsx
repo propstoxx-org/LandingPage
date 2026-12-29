@@ -1,15 +1,6 @@
 import api from "../lib/axios";
 import apiBaseUrl from "../lib/apiBaseUrl";
 
-const getAuthHeaders = () => {
-  if (typeof window === "undefined") {
-    return {};
-  }
-  const token = window.localStorage.getItem("token");
-
-  return token ? { Authorization: `Bearer ${token}` } : {};
-};
-
 export const getPopularProjects = async () => {
   if (!apiBaseUrl) {
     throw new Error("NEXT_PUBLIC_API_BASE_URL is missing");
@@ -23,7 +14,6 @@ export const getPopularProjects = async () => {
       "pagination[page]": 1,
       "pagination[perPage]": 10,
     },
-    headers: getAuthHeaders(),
   });
 
   return response.data;
@@ -47,9 +37,6 @@ export const getFeaturedProjects = async () => {
         page: 1,
         perPage: 10,
       },
-    },
-    {
-      headers: getAuthHeaders(),
     }
   );
 
@@ -62,8 +49,7 @@ export const setFavouriteProject = async (projectId: string | number) => {
 
   const response = await api.post(
     "/api/projects/favourites",
-    { propertyId: projectId },
-    { headers: getAuthHeaders() }
+    { propertyId: projectId }
   );
 
   return response.data;
@@ -78,7 +64,6 @@ export const getFavouriteProjects = async (page = 1, perPage = 10) => {
       "pagination[page]": page,
       "pagination[perPage]": perPage,
     },
-    headers: getAuthHeaders(),
   });
 
   return response.data;
@@ -90,26 +75,7 @@ export const removeFavouriteProject = async (projectId: string | number) => {
     throw new Error("NEXT_PUBLIC_API_BASE_URL is missing");
   }
 
-  const response = await api.delete(`/api/projects/favourites/${projectId}`, {
-    headers: getAuthHeaders(),
-  });
+  const response = await api.delete(`/api/projects/favourites/${projectId}`);
 
   return response.data;
 };
-
-
-
-
-
-
-
-api.interceptors.response.use(
-  (response) => {
-    console.log("Response Recived");
-    return response;
-  },
-  (error) => {
-    console.log("Api Error", error);
-    return Promise.reject(error);
-  }
-);

@@ -1,6 +1,6 @@
 
 "use client";
-
+import PropertiesLoading from "../components/PropertiesLoading";
 import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
 

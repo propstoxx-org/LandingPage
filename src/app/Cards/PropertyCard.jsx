@@ -168,7 +168,8 @@ function displayValue(value) {
 function getLandArea(value) {
   const num = parseNumeric(value);
   if (num === null || num <= 0) return null;
-  return `${inrWhole.format(num)} sq ft`;
+  num=num/43560;
+  return `${inrWhole.format(num)} Acre`;
 }
 
 function getPriceRange(property) {

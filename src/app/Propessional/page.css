@@ -5,37 +5,6 @@
   
 }
 
-.viewButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  flex-shrink: 0;
-  white-space: nowrap;
-  padding: 14px 25px;
-  color: #ffffff;
-  background: #b52b2b;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.3s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-/* Button Hover */
-
-.viewButton:hover {
-  background: #d43838;
-  transform: translateY(-4px);
-
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.3);
-}
-
 .professional-page {
   width: 100%;
   overflow: hidden;
@@ -73,6 +42,7 @@
   position: relative;
   z-index: 2;
   width: 100%;
+
   max-width: 1350px;
   min-height: 550px;
   margin: 0 auto;
@@ -114,6 +84,7 @@
 
 .carousel-left {
   width: 100%;
+  margin-left: -2%;
   max-width: 690px;
   animation: contentEnter 0.7s ease both;
 }

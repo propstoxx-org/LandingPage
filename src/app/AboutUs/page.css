@@ -1,0 +1,117 @@
+.about {
+  --brand: #0f9d74;
+  --line: rgba(128, 128, 128, 0.22);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+  display: grid;
+  gap: 88px;
+  line-height: 1.65;
+}
+.about h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.08; letter-spacing: -0.03em; margin: 12px 0 20px; }
+.about h1 em { font-style: normal; color: #5ee6b8; }
+.about h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; margin: 0 0 28px; }
+.about h3 { font-size: 1.2rem; margin: 0 0 8px; }
+.about p { margin: 0; max-width: 52ch; }
+
+.about-hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 32px;
+  padding: clamp(28px, 5vw, 64px) clamp(24px, 5vw, 64px) 0;
+  border-radius: 28px;
+  overflow: hidden;
+  color: #eef7f3;
+  background: radial-gradient(circle at 80% 0%, #17634d, transparent 55%), #0b1f1a;
+}
+.about-copy { padding-bottom: clamp(28px, 5vw, 64px); }
+.about-copy > * { animation: about-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.about-copy > :nth-child(2) { animation-delay: 0.1s; }
+.about-copy > :nth-child(3) { animation-delay: 0.2s; }
+.about-copy > :nth-child(4) { animation-delay: 0.3s; }
+.about-tag { color: #5ee6b8; font-weight: 700; }
+.about-btn {
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: #5ee6b8;
+  color: #06231a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.about-btn span { transition: transform 0.2s; }
+.about-btn:hover span { transform: translateX(5px); }
+.about-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.about-skyline { display: flex; align-items: flex-end; gap: 8px; min-height: 240px; }
+.about-skyline span {
+  flex: 1;
+  border-radius: 6px 6px 0 0;
+  background:
+    repeating-linear-gradient(transparent 0 10px, #0b1f1a 10px 18px),
+    linear-gradient(#5ee6b8, #17634d);
+  transform-origin: bottom;
+  animation: about-build 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.about-card {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  animation: about-rise 0.6s ease-out backwards;
+  transition: translate 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.about-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.about-card:hover { translate: 0 -6px; border-color: var(--brand); box-shadow: 0 18px 40px rgba(15, 157, 116, 0.18); }
+.about-card:hover::before { transform: scaleX(1); }
+.about-num { display: block; margin-bottom: 16px; font-size: 2.5rem; font-weight: 800; color: var(--brand); }
+
+@supports (animation-timeline: view()) {
+  .about-card, .about h2 {
+    animation: about-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+@keyframes about-rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes about-build { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .about *, .about *::before { animation: none !important; transition: none !important; }
+}
+.about .about-lead { font-size: clamp(1.15rem, 2.2vw, 1.5rem); max-width: 60ch; }
+.about-chips { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.about-chips li {
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: translate 0.2s, border-color 0.2s;
+}
+.about-chips li:hover { translate: 0 -3px; border-color: var(--brand); }
+
+/* Cream background, full width, only on the About page */
+body:has(.about) { background: #faf6ec; color: #1f2a26; }
+.about { color: #1f2a26; }
+.about .about-hero { color: #eef7f3; }
+.about-card { background: #fffdf7; }

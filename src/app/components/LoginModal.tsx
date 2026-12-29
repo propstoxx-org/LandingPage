@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import axios from "axios";
 import apiBaseUrl from "../lib/apiBaseUrl";
+import { storeAuthToken } from "../lib/authStorage";
 import "./LoginModal.css";
 type LoginModalProps = {
   isOpen: boolean;
@@ -12,8 +13,16 @@ type LoginModalProps = {
 type VerifyOtpResponse = {
   token?: string;
   accessToken?: string;
+  access_token?: string;
   data?: {
     token?: string;
+    accessToken?: string;
+    access_token?: string;
+    data?: {
+      token?: string;
+      accessToken?: string;
+      access_token?: string;
+    };
   };
 };
 
@@ -121,16 +130,31 @@ export default function LoginModal({
         }
       );
 
-      const token =
+      const tokenCandidates = [
         response.data?.token ||
         response.data?.accessToken ||
-        response.data?.data?.token;
+        response.data?.access_token,
+        response.data?.data?.token,
+        response.data?.data?.accessToken,
+        response.data?.data?.access_token,
+        response.data?.data?.data?.token,
+        response.data?.data?.data?.accessToken,
+        response.data?.data?.data?.access_token,
+      ];
+      const token = tokenCandidates.find(
+        (candidate): candidate is string =>
+          typeof candidate === "string" && candidate.trim().length > 0
+      )?.trim();
 
-      if (token) {
-        localStorage.setItem("token", token);
+      if (!token) {
+        setError(
+          "OTP was accepted, but the server did not return an access token."
+        );
+        return;
       }
 
-      onLoginSuccess?.(token ?? null);
+      storeAuthToken(token);
+      onLoginSuccess?.(token);
       setSuccess("Login successful!");
       onClose();
     } catch (err: unknown) {

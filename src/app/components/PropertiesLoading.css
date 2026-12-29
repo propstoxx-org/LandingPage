@@ -1,0 +1,50 @@
+.pl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+}
+.pl-card {
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  opacity: 0;
+  animation: pl-rise 0.5s ease-out forwards;
+}
+.pl-body { display: grid; gap: 10px; padding: 16px; }
+.pl-block {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 70%
+    ),
+    rgba(128, 128, 128, 0.2);
+  background-size: 200% 100%;
+  animation: pl-shimmer 1.4s linear infinite;
+}
+.pl-photo { height: 160px; border-radius: 0; }
+.pl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@keyframes pl-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pl-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+@media (prefers-color-scheme: dark) {
+  .pl-block {
+    background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-card, .pl-block { animation: none; opacity: 1; }
+}
