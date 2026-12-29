@@ -53,7 +53,7 @@ const NAV_LINKS = [
   { name: "How it's different", path: "/Different" },
   { name: "A clearer view", path: "/View" },
   { name: "About Us", path: "/AboutUs" },
-  { name: "Constact Us", path: "ConstactUs" },
+  { name: "Contact Us", path: "/ContactUs" },
 ];
 
 const DESKTOP_QUERY = "(min-width: 961px)";

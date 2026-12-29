@@ -47,6 +47,10 @@ body:has(.contact) { background: #faf6ec; color: #1f2a26; }
   background: #0b7a5a;
   cursor: pointer;
 }
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
 @keyframes contact-rise { from { opacity: 0; transform: translateY(24px); } }
 @media (prefers-reduced-motion: reduce) {
   .contact * { animation: none !important; transition: none !important; }

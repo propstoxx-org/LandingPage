@@ -60,6 +60,7 @@ export default function Footer() {
           <h3>Discover</h3>
           <Link href="/Different">How it&apos;s different</Link>
           <Link href="/View">A clearer view</Link>
+          <Link href="/ContactUs">Contact Us</Link>
         </div>
 
       </div>
