@@ -1,0 +1,229 @@
+:where(.pd-shell, .pd-shell *) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.pd-shell {
+  --red: #a91527;
+  --bg: #fbf8f1;
+  --card: #fff;
+  --line: #ebe4d6;
+  --ink: #1d1a18;
+  --mut: #6f675e;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.pd {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 16px max(16px, calc((100% - 1100px) / 2));
+}
+
+.pd > * { flex: none; min-width: 0; }
+
+.pd-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+
+.pd-heading { flex: 1; min-width: 0; }
+.pd-topbar h1 { font-size: 18px; }
+.pd-topbar .pd-price { font-size: 14px; }
+.pd-fav { flex: none; }
+
+.pd-shell h1 {
+  font-size: clamp(22px, 4vw, 32px);
+  line-height: 1.2;
+}
+
+.pd-shell h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.pd-shell section h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.pd-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+
+.pd-shell small {
+  display: block;
+  color: var(--mut);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.pd-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+}
+
+.pd-row>* {
+  flex: 1 0 210px;
+  scroll-snap-align: start;
+}
+
+.pd-gallery>img {
+  flex: 0 0 min(86%, 520px);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #e9e2d3;
+}
+
+.pd-price {
+  color: var(--red);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.pd-chip {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: #f6ecd2;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.pd-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pd-shell .pd-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--red);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pd-shell .pd-btn.solid {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+
+.pd-row>.pd-unit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-basis: 340px;
+}
+
+.pd-unit img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.pd-amen>* {
+  flex: 0 0 130px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pd-amen span {
+  display: block;
+  font-size: 28px;
+}
+
+.pd-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+
+.pd-bar .solid {
+  flex: 0 1 600px;
+}
+
+.pd-shell .pd-dialog {
+  width: min(700px, 100%);
+  max-width: 100%;
+  max-height: 88vh;
+  margin: auto auto 0;
+  padding: 18px;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.pd-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.pd-dialog>*+* {
+  margin-top: 14px;
+}
+/* Full width, 30px left and right */
+.pd-shell .pd { padding: 16px 30px; }
+.pd-shell .pd-topbar, .pd-shell .pd-bar { padding-left: 30px; padding-right: 30px; }
+.pd-shell .pd-wrap { flex-wrap: wrap; }
+
+/* Top image slider */
+.pd-shell .pd > .pd-slider { flex: none; width: 100%; height: clamp(240px, 55vh, 520px); border-radius: 16px; overflow: hidden; }
+
+.pd-shell .pd { padding-bottom: 30px; }
+
+/* Screen-height slider, 30px left and right (from .pd padding) */
+.pd-shell .pd > .pd-slider { height: calc(100vh - 100px); height: calc(100dvh - 100px); min-height: 300px; max-height: none; background: #111; }
+.pd-shell .pd-slider .pc2-slider-track, .pd-shell .pd-slider .pc2-slider-track img { height: 100%; }
+.pd-shell .pd-slider .pc2-slider-track img { object-fit: contain; transform: none; }
+
+.pd-shell .pd-green { background: #e3f6e8; color: #12733a; font-weight: 700; }
+
+/* One box holding all details */
+.pd-shell .pd-box { display: flex; flex-direction: column; gap: 22px; padding: 20px; }
+.pd-shell .pd-box .pd-card { padding: 0; border: 0; background: transparent; }
+.pd-shell .pd-map { flex-basis: 100%; width: 100%; height: 340px; border: 0; border-radius: 12px; }

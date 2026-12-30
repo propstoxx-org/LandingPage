@@ -8,7 +8,7 @@
 .professional-page {
   width: 100%;
   overflow: hidden;
-  background: #fff;
+  background: #000;
   color: #fff;
   margin-top: -4%;
 }
@@ -25,17 +25,8 @@
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(
-      circle at 78% 45%,
-      rgba(190, 30, 48, 0.42),
-      transparent 34%
-    ),
-    linear-gradient(
-      115deg,
-      #100e10 0%,
-      #1b1014 30%,
-      #4b101a 100%
-    );
+    radial-gradient(circle at 78% 45%, rgba(229, 35, 47, 0.45), transparent 40%),
+    linear-gradient(115deg, #000 0%, #000 30%, #3a060c 65%, #8f0f1a 100%);
 }
 
 .hero-inner {

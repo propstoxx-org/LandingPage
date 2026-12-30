@@ -1,0 +1,135 @@
+body:has(.contact) {
+  background: #000 linear-gradient(180deg, #000 0%, #1c0508 35%, #46080f 70%, #7a0c16 100%);
+  color: #fff;
+}
+
+.contact {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+  display: grid;
+  gap: 24px;
+  color: #fff;
+  line-height: 1.6;
+}
+
+.contact h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.12;
+  margin: 8px 0 0;
+  max-width: 18ch;
+}
+
+.contact h2 {
+  font-size: 1.2rem;
+  margin: 0 0 8px;
+}
+
+.contact-hero {
+  padding: clamp(32px, 6vw, 64px);
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 85% 0%, #9b111e, transparent 60%), #0a0506;
+  animation: contact-rise 0.6s ease-out backwards;
+}
+
+.contact-hero p {
+  margin: 0;
+  color: #ff8a8f;
+  font-weight: 700;
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+}
+
+.contact-card {
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow-wrap: anywhere;
+  animation: contact-rise 0.6s ease-out backwards;
+  transition: translate 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.contact-cards .contact-card:hover {
+  translate: 0 -6px;
+  border-color: #ff8a8f;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.contact a {
+  color: #ff8a8f;
+  text-underline-offset: 3px;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+
+.contact-form h2,
+.contact-form .wide,
+.contact-form button {
+  grid-column: 1 / -1;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  font: inherit;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form button:focus-visible {
+  outline: 3px solid #ff8a8f;
+  outline-offset: 1px;
+}
+
+.contact-form button {
+  justify-self: start;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: #8f0b14;
+  background: #fff;
+  cursor: pointer;
+}
+
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@keyframes contact-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -4,10 +4,11 @@
   --nav-red-deep: #8e1625;
   --nav-ink: #1c1a19;
   --nav-text: #3d3834;
-  --nav-muted: #6d655e;
   --nav-cream: #f3ebdd;
   --nav-line: #e6dfd3;
   --nav-h: 68px;
+  --nav-edge: 20px;
+  /* space left of logo and right of buttons */
 }
 
 .navbar,
@@ -18,20 +19,16 @@
   box-sizing: border-box;
 }
 
-
-/* ==================== Navbar shell ==================== */
-
+/* ==================== Shell ==================== */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 1001;
   width: 100%;
-  background: rgba(255, 255, 255, 1);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  background: #fff;
   border-bottom: 1px solid var(--nav-line);
   font-family: inherit;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: box-shadow 0.25s, border-color 0.25s;
 }
 
 .navbar.is-scrolled {
@@ -42,33 +39,27 @@
 .navbar-inner {
   display: flex;
   align-items: center;
-  gap: 24px;
-  max-width: 1240px;
+  gap: 70px;
+  width: 100%;
   height: var(--nav-h);
-  margin: 0 auto;
-  padding: 0 24px;
+  margin: 0;
+  padding: 0 var(--nav-edge);
 }
 
 /* ==================== Logo ==================== */
-
 .logo {
   display: inline-flex;
-  margin-left: -8%;
+  align-items: center;
   flex: none;
+  margin: 3%;
   color: var(--nav-red);
   text-decoration: none;
 }
 
-/* full logo (mark + "Propstoxx Advisors"): height is set, width follows the image */
 .logo-mark {
   display: inline-flex;
-  left: 20px;
   flex: none;
   height: 54px;
-  transform: none;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
 }
 
 .logo-mark img {
@@ -76,51 +67,39 @@
   width: auto;
   height: 100%;
   max-width: none;
-  border-color: transparent;
   object-fit: contain;
   filter: brightness(1.15);
-
-  /* pure white x navbar colour = exactly the navbar colour */
   mix-blend-mode: multiply;
 }
 
-
-
-/* a little smaller where the desktop row gets tight */
-@media (min-width: 961px) and (max-width: 1100px) {
-  .logo-mark { height: 46px; }
-}
-
-/* ==================== Links (desktop) ==================== */
-
+/* ==================== Links (laptop) ==================== */
 .nav-links {
   display: flex;
-  align-items: center;
   flex: 1;
   justify-content: center;
+  align-items: center;
 }
 
 .nav-links ul {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .nav-links li a {
-  position: relative;
   display: inline-flex;
   align-items: center;
   padding: 10px 14px;
-  color: var(--nav-text);
   border-radius: 999px;
+  color: var(--nav-text);
   font-size: 14.5px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.2s, background-color 0.2s;
 }
 
 .nav-links li a:hover {
@@ -131,19 +110,7 @@
 .nav-links li a.active-link {
   color: var(--nav-red);
   font-weight: 600;
-}
-
-/* active marker */
-.nav-links li a.active-link::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 2px;
-  width: 16px;
-  height: 3px;
-  background: var(--nav-red);
-  border-radius: 3px;
-  transform: translateX(-50%);
+  background: rgba(176, 30, 47, 0.08);
 }
 
 .nav-links .nav-chevron,
@@ -152,31 +119,34 @@
 }
 
 /* ==================== Buttons ==================== */
-
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 20px;
   flex: none;
   margin-left: auto;
+  
+}
+.nav-actions {
+  margin-right: 50px;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 42px;
-  padding: 0 20px;
+  height: 40px;
+  padding: 0 18px;
   border: 1.5px solid transparent;
   border-radius: 999px;
   font: inherit;
-  font-size: 17.5px;
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .btn-primary {
@@ -213,23 +183,22 @@
   border-color: var(--nav-cream);
 }
 
-.navbar :focus-visible,
-.logo:focus-visible {
+.navbar :focus-visible {
   outline: 2px solid var(--nav-red);
   outline-offset: 2px;
 }
 
 /* ==================== Menu button ==================== */
-
 .menu-btn {
   display: none;
   position: relative;
+  flex: none;
   width: 44px;
   height: 44px;
   padding: 0;
-  background: transparent;
   border: 0;
   border-radius: 50%;
+  background: transparent;
   cursor: pointer;
 }
 
@@ -242,21 +211,38 @@
   left: 12px;
   width: 20px;
   height: 2px;
-  background: var(--nav-ink);
   border-radius: 2px;
-  transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease;
+  background: var(--nav-ink);
+  transition: transform 0.25s, opacity 0.2s, top 0.25s;
 }
 
-.menu-btn span:nth-child(1) { top: 15px; }
-.menu-btn span:nth-child(2) { top: 21px; }
-.menu-btn span:nth-child(3) { top: 27px; }
+.menu-btn span:nth-child(1) {
+  top: 15px;
+}
 
-.menu-btn.open span:nth-child(1) { top: 21px; transform: rotate(45deg); }
-.menu-btn.open span:nth-child(2) { opacity: 0; }
-.menu-btn.open span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+.menu-btn span:nth-child(2) {
+  top: 21px;
+}
+
+.menu-btn span:nth-child(3) {
+  top: 27px;
+}
+
+.menu-btn.open span:nth-child(1) {
+  top: 21px;
+  transform: rotate(45deg);
+}
+
+.menu-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.open span:nth-child(3) {
+  top: 21px;
+  transform: rotate(-45deg);
+}
 
 /* ==================== Backdrop ==================== */
-
 .nav-backdrop {
   position: fixed;
   inset: 0;
@@ -264,7 +250,7 @@
   background: rgba(28, 26, 25, 0.45);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s;
+  transition: opacity 0.25s, visibility 0.25s;
 }
 
 .nav-backdrop.show {
@@ -272,25 +258,67 @@
   visibility: visible;
 }
 
-/* ==================== Tablet / Mobile ==================== */
+/* ==================== Small laptops ==================== */
+@media (min-width: 961px) and (max-width: 1150px) {
+  .navbar-inner {
+    gap: 16px;
+  }
 
+  .logo-mark {
+    height: 46px;
+  }
+
+  .nav-links ul {
+    gap: 0;
+  }
+
+  .nav-links li a {
+    padding: 10px 8px;
+    font-size: 13.5px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+}
+
+@media (min-width: 961px) {
+  .nav-backdrop {
+    display: none;
+  }
+}
+
+/* ==================== Tablet and mobile ==================== */
 @media (max-width: 960px) {
-  :root { --nav-h: 64px; }
+  :root {
+    --nav-h: 64px;
+  }
 
   .topbar {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: var(--nav-edge);
+    padding-right: var(--nav-edge);
   }
 
   .navbar-inner {
-    gap: 12px;
-    padding: 0 16px;
+    gap: 8px;
   }
 
-  .logo-mark { height: 44px; }
-  .logo-text { font-size: 20px; }
+  .logo-mark {
+    height: 44px;
+  }
 
-  .get-app-btn { display: none; }
+  .logo-text {
+    font-size: 20px;
+  }
+
+  .get-app-btn {
+    display: none;
+  }
 
   .auth-btn {
     height: 38px;
@@ -298,36 +326,39 @@
     font-size: 14px;
   }
 
-  .menu-btn { display: block; }
+  .nav-actions {
+    gap: 8px;
+  }
 
-  /* Drawer */
+  .menu-btn {
+    display: block;
+  }
+
   .nav-links {
+    display: block;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
     z-index: 1002;
-
-    display: block;
+    max-height: calc(100vh - var(--nav-h) - 34px);
     max-height: calc(100dvh - var(--nav-h) - 34px);
     overflow-y: auto;
-    padding: 8px 20px 24px;
-
+    padding: 8px var(--nav-edge) 24px;
     background: #fff;
     border-bottom: 1px solid var(--nav-line);
     border-radius: 0 0 24px 24px;
     box-shadow: 0 24px 40px -20px rgba(60, 25, 25, 0.4);
-
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    transition: opacity 0.22s, transform 0.22s, visibility 0.22s;
   }
 
   .nav-links.active {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: none;
   }
 
   .nav-links ul {
@@ -336,7 +367,7 @@
     gap: 0;
   }
 
-  .nav-links li + li {
+  .nav-links li+li {
     border-top: 1px solid var(--nav-line);
   }
 
@@ -348,12 +379,9 @@
     font-size: 17px;
   }
 
-  .nav-links li a:hover {
+  .nav-links li a:hover,
+  .nav-links li a.active-link {
     background: transparent;
-  }
-
-  .nav-links li a.active-link::after {
-    display: none;
   }
 
   .nav-links .nav-chevron {
@@ -374,23 +402,57 @@
   }
 }
 
-@media (max-width: 360px) {
-  .logo-mark { height: 38px; }
-}
+/* ==================== Very small phones ==================== */
+@media (max-width: 380px) {
+  .navbar-inner {
+    gap: 4px;
+  }
 
-@media (min-width: 961px) {
-  .nav-backdrop { display: none; }
+  .logo-mark {
+    height: 34px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .auth-btn {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .menu-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-btn span {
+    left: 10px;
+  }
+
+  .menu-btn span:nth-child(1) {
+    top: 13px;
+  }
+
+  .menu-btn span:nth-child(2),
+  .menu-btn.open span:nth-child(1),
+  .menu-btn.open span:nth-child(3) {
+    top: 19px;
+  }
+
+  .menu-btn span:nth-child(3) {
+    top: 25px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .navbar,
-  .logo-mark,
   .btn,
   .menu-btn span,
   .nav-links,
   .nav-backdrop {
     transition: none;
   }
-
-  .logo:hover .logo-mark { transform: none; }
 }

@@ -34,7 +34,7 @@ export default function AboutUs() {
           <p className="about-tag">About Propstoxx</p>
           <h1>Know the property <em>before</em> you buy it</h1>
           <p>Propstoxx brings Bengaluru property and developer information together, so you can choose with confidence.</p>
-          <Link href="/NewLaunches" className="about-btn">Explore properties <span aria-hidden="true">→</span></Link>
+          <Link href="/ConstactUs" className="about-btn">Constact Us <span aria-hidden="true">→</span></Link>
         </div>
         <div className="about-skyline" aria-hidden="true">
           {towers.map((h, i) => (

@@ -1,234 +1,197 @@
-.view-section {
-  width:100%;
-  padding: 200px 8%;
-  background: #f8f9fc;
-  box-sizing: border-box;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-.view-section {
+.different-section {
   width: 100%;
+  box-sizing: border-box;
   padding: 80px 8%;
-  background: #ffffff;
-  color: #171717;
+  color: #fff;
+  background: linear-gradient(180deg, #000 0%, #1c0508 40%, #4b0a12 75%, #7a0c16 100%);
 }
 
-/* Header */
+.different-section * {
+  box-sizing: border-box;
+}
 
-.section-header {
+.different-section .section-header {
   max-width: 750px;
   margin: 0 auto 55px;
   text-align: center;
 }
 
-.section-tag {
-  display: inline-block;
-  color: #d92332;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.section-header h1 {
+.different-section .section-header h1 {
   font-size: clamp(30px, 4vw, 48px);
   font-weight: 750;
   margin: 0 0 18px;
+  color: #fff;
 }
 
-.section-header p {
-  color: #737373;
+.different-section .section-header p {
+  margin: 0;
+  color: #e4d3d4;
   font-size: 16px;
   line-height: 1.7;
 }
 
-/* Comparison Cards */
-
-.comparison-cards {
+.different-section .comparison-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 25px;
-  margin-bottom: 70px;
+  max-width: 1100px;
+  margin: 0 auto 70px;
 }
 
-.comparison-card {
+.different-section .comparison-card {
   padding: 35px;
   border-radius: 16px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid rgba(255, 255, 255, .14);
 }
 
-.portal-card {
-  background: #f5f5f5;
+.different-section .portal-card {
+  background: rgba(255, 255, 255, .05);
 }
 
-.propstoxx-card {
-  background: #fff5f5;
-  border: 1px solid #f1c6ca;
+.different-section .propstoxx-card {
+  background: rgba(229, 35, 47, .18);
+  border-color: #e5232f;
 }
 
-.card-label {
+.different-section .card-label {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: #777;
+  color: #e4d3d4;
 }
 
-.comparison-card h2 {
+.different-section .comparison-card h2 {
   font-size: 25px;
   margin: 15px 0;
+  color: #fff;
 }
 
-.comparison-card h3 {
+.different-section .comparison-card h3 {
   font-size: 19px;
-  margin-bottom: 22px;
+  margin: 0 0 22px;
+  color: #fff;
 }
 
-.comparison-card ul {
-  padding-left: 20px;
+.different-section .comparison-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.comparison-card li {
-  color: #555;
+.different-section .comparison-card li {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 15px;
   font-size: 15px;
-  line-height: 1.8;
-  margin-bottom: 10px;
+  line-height: 1.7;
+  color: #e4d3d4;
 }
 
-/* Comparison Table */
-
-.comparison-table-wrapper {
-  margin-bottom: 85px;
+.different-section .comparison-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #ff8a8f;
+  font-weight: 700;
 }
 
-.comparison-table-wrapper h2 {
-  font-size: 30px;
+.different-section .comparison-table-wrapper {
+  max-width: 1100px;
+  margin: 0 auto 85px;
+  overflow-x: auto;
+}
+
+.different-section .comparison-table-wrapper h2,
+.different-section .process-section h2 {
   text-align: center;
-  margin-bottom: 30px;
+  font-size: 30px;
+  margin: 0 0 30px;
+  color: #fff;
 }
 
-.comparison-table {
+.different-section .comparison-table {
   width: 100%;
+  min-width: 650px;
   border-collapse: collapse;
-  border: 1px solid #e5e5e5;
+  background: rgba(0, 0, 0, .35);
 }
 
-.comparison-table th {
-  background: #171717;
-  color: white;
+.different-section .comparison-table th {
   padding: 20px;
-  font-size: 12px;
   text-align: left;
+  font-size: 12px;
+  background: #8f0f1a;
+  color: #fff;
 }
 
-.comparison-table td {
+.different-section .comparison-table td {
   padding: 20px;
-  border-bottom: 1px solid #e5e5e5;
   font-size: 14px;
-  color: #555;
+  color: #e4d3d4;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
 }
 
-.comparison-table tbody tr:hover {
-  background: #fff5f5;
+.different-section .comparison-table tbody tr:hover {
+  background: rgba(255, 255, 255, .08);
 }
 
-/* Process Section */
-
-.process-section h2 {
-  text-align: center;
-  font-size: 30px;
-  margin-bottom: 40px;
-}
-
-.process-grid {
+.different-section .process-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-.process-card {
+.different-section .process-card {
   padding: 25px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 14px;
-  transition: 0.3s ease;
+  background: rgba(255, 255, 255, .05);
+  transition: .3s;
 }
 
-.process-card:hover {
+.different-section .process-card:hover {
   transform: translateY(-6px);
-  border-color: #d92332;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+  border-color: #ff8a8f;
 }
 
-.process-card span {
+.different-section .process-card span {
   font-size: 30px;
   font-weight: 800;
-  color: #d92332;
+  color: #ff8a8f;
 }
 
-.process-card h3 {
+.different-section .process-card h3 {
   font-size: 20px;
   margin: 15px 0 10px;
+  color: #fff;
 }
 
-.process-card p {
-  color: #777;
+.different-section .process-card p {
+  margin: 0;
   font-size: 14px;
   line-height: 1.7;
+  color: #e4d3d4;
 }
 
-/* Responsive Design */
-
 @media (max-width: 900px) {
-  .process-grid {
+  .different-section .process-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 650px) {
-  .view-section {
+  .different-section {
     padding: 50px 5%;
   }
 
-  .comparison-cards {
+  .different-section .comparison-cards,
+  .different-section .process-grid {
     grid-template-columns: 1fr;
   }
 
-  .comparison-card {
+  .different-section .comparison-card {
     padding: 25px;
   }
-
-  .process-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .comparison-table-wrapper {
-    overflow-x: auto;
-  }
-
-  .comparison-table {
-    min-width: 650px;
-  }
-}
-.comparison-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.comparison-card li {
-  position: relative;
-  padding-left: 25px;
-  margin-bottom: 15px;
-  color: #555;
-  line-height: 1.7;
-}
-
-.comparison-card li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #d92332;
-  font-weight: bold;
 }

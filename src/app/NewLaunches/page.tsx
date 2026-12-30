@@ -55,7 +55,7 @@ export default function PopularProjects() {
     loadProjects();
   }, []);
 
-   if (loading) return <PropertiesLoading count={6} />;
+   if (loading) return <PropertiesLoading count={15} />;
 
   if (error) {
     return (

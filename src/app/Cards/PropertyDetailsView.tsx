@@ -1,0 +1,192 @@
+"use client";
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ImageSlider, type Property } from "./PropertyCard";
+import "./PropertyDetailsView.css";
+
+type Props = {
+  property: Property;
+  images: string[];
+  priceText: string;
+  place: string;
+  favouriteButton?: ReactNode;
+  onBack: () => void;
+  onEnquire?: (property: Property) => void;
+};
+
+const has = (v: unknown) => v !== null && v !== undefined && v !== "" && v !== 0;
+// API fields can be plain values or objects such as { name: "Approved" }
+const plain = (v: any): string => {
+  if (v === null || v === undefined) return "";
+  if (Array.isArray(v)) return v.map(plain).filter(Boolean).join(", ");
+  if (typeof v === "object") return plain(v.label ?? v.name ?? v.title ?? v.value ?? v.type ?? Object.values(v));
+  return String(v);
+};
+const text = (v: unknown) => (has(v) ? plain(v) || "Not available" : "Not available");
+const webUrl = (u: unknown): u is string => typeof u === "string" && /^https?:\/\//i.test(u);
+const cr = (v: unknown) => (Number(v) > 0 ? `₹${(Number(v) / 1e7).toFixed(2)} Cr` : "On request");
+const sqft = (a: unknown, z: unknown) => {
+  if (!has(a)) return "Not available";
+  const from = Number(a).toLocaleString("en-IN");
+  return Number(z) > Number(a) ? `${from} – ${Number(z).toLocaleString("en-IN")} sqft` : `${from} sqft`;
+};
+const map = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+// Lists every remaining API field, so new fields show up automatically
+const SKIP = ["id", "name", "reraNumber", "status", "address", "description", "landAreaSqft", "totalFloors",
+  "numberOfUnits", "segment", "projectType", "projectUnits", "assets", "builder", "amenities", "images",
+  "price", "minPrice", "maxPrice", "rtbEnabled", "location"];
+const label = (k: string) => k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+const show = (v: any) =>
+  typeof v === "boolean" ? (v ? "Yes" : "No")
+  : v?.lat && v?.lng ? `${v.lat}, ${v.lng}` : plain(v);
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return <section><h2>{title}</h2>{children}</section>;
+}
+function Stat({ label, value }: { label: string; value: unknown }) {
+  return <div className="pd-card"><small>{label}</small><b>{value === 0 ? 0 : text(value)}</b></div>;
+}
+export default function PropertyDetailsView({
+  property: p, images, priceText, place, favouriteButton, onBack,
+}: Props) {
+  const more = Object.entries(p).filter(([k, v]) => !SKIP.includes(k) && show(v));
+  const b = p.builder;
+  const units: any[] = Array.isArray(p.projectUnits) ? p.projectUnits : [];
+  const amenities: any[] = Array.isArray(p.amenities) ? p.amenities : [];
+  const assets: any[] = Array.isArray(p.assets) ? p.assets : [];
+  // every image except floor plans goes into the slider
+  const slides = Array.from(new Set([
+    ...images,
+    ...assets.filter((a) => a?.type !== "floorPlan").map((a) => a.url).filter(webUrl),
+  ]));
+  const coords = p.location?.lat && p.location?.lng ? `${p.location.lat},${p.location.lng}` : "";
+  const address = plain(p.address) || place;
+
+  return (
+    <div className="pd-shell">
+      <div className="pd-topbar pc2-details-topbar">
+        <button type="button" className="pd-btn" onClick={onBack} aria-label="Back">←</button>
+        <div className="pd-heading">
+          <h1>{p.name || "Untitled Property"}</h1>
+          <span className="pd-price">{priceText}</span>
+        </div>
+        <div className="pd-fav">{favouriteButton}</div>
+      </div>
+
+      <div className="pd">
+        <ImageSlider images={slides} alt={p.name || "Property"} className="pd-slider" />
+
+        {has(p.reraNumber) && (
+          <div><span className="pd-chip pd-green">✓ RERA {plain(p.status)} · {plain(p.reraNumber)}</span></div>
+        )}
+
+        <div className="pd-card pd-box">
+        <Section title="Overview">
+          <div className="pd-row pd-wrap">
+            <Stat label="Name" value={p.name} />
+            <Stat label="Project Type" value={p.type} />
+            
+            <Stat label="Price" value={priceText} />
+            <Stat label="Land Area Arce" value={p.landAreaSqft/43560 } />
+            <Stat label="Status" value={p.status} />
+            <Stat label="Price" value={priceText} />
+            
+            <Stat label="City" value={p.city} />
+            
+          </div>
+        </Section>
+
+        {b && (
+          <Section title="Project by">
+            <div className="pd-card pd-between">
+              <div><b>{text(b.name)}</b><small>{b.email}</small></div>
+              <Link
+                href="/BuilderProfile"
+                className="pd-btn"
+                onClick={() => {
+                  sessionStorage.setItem("builderProfile", JSON.stringify(b));
+                  sessionStorage.setItem(
+                    "propertyDetailsView",
+                    JSON.stringify({ property: p, images, priceText, place })
+                  );
+                  sessionStorage.setItem(
+                    "builderProfileReturnPath",
+                    `${window.location.pathname}${window.location.search}`
+                  );
+                }}
+              >
+                View Profile →
+              </Link>
+            </div>
+          </Section>
+        )}
+
+        <Section title="Details of project">
+          <div className="pd-row">
+            <Stat label="Land area" value={p.landAreaSqft ? `${(p.landAreaSqft / 43560).toFixed(2)} Acres` : null} />
+            <Stat label="Total floors" value={p.totalFloors} />
+            <Stat label="Total units" value={p.numberOfUnits} />
+            <Stat label="Segment" value={p.segment} />
+            <Stat label="Type" value={p.projectType} />
+          </div>
+        </Section>
+
+        {address && (
+          <Section title="Address">
+            <div className="pd-card pd-between">
+              <span>{address}</span>
+              <a className="pd-btn" href={map(coords || address)} target="_blank" rel="noopener noreferrer">View on Map</a>
+              <iframe className="pd-map" title="Project location" loading="lazy"
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(coords || address)}&z=15&output=embed`} />
+            </div>
+          </Section>
+        )}
+
+        {p.description && <Section title="About the project"><div className="pd-card">{plain(p.description)}</div></Section>}
+
+        {units.length > 0 && (
+          <Section title="Units">
+            <div className="pd-row">
+              {units.map((u, i) => (
+                <div className="pd-card pd-unit" key={`${u.unitType}-${i}`}>
+                  <div>
+                    <b>{plain(u.unitType)}</b>
+                    <div className="pd-price">{cr(u.minPrice)} – {cr(u.maxPrice)}</div>
+                    Super built-up: {sqft(u.buildUpAreaSqft, u.buildUpAreaMaxSqft)}<br />
+                    Carpet: {sqft(u.carpetAreaSqft, u.carpetAreaMaxSqft)}
+                    
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Section>
+        )}
+
+        <Section title="Amenities">
+          {amenities.length ? (
+            <div className="pd-row pd-amen">
+              {amenities.map((a, i) => {
+                const [icon, name] = Array.isArray(a) ? a : [a?.icon ?? "✓", a?.name ?? a];
+                return <div className="pd-card" key={i}><span aria-hidden="true">{icon}</span>{plain(name)}</div>;
+              })}
+            </div>
+          ) : (
+            <div className="pd-card">Amenity details are not available yet.</div>
+          )}
+        </Section>
+
+        {more.length > 0 && (
+          <Section title="More information">
+            <div className="pd-row pd-wrap">
+              {more.map(([k, v]) => <Stat key={k} label={label(k)} value={show(v)} />)}
+            </div>
+          </Section>
+        )}
+        </div>
+      </div>
+
+    </div>
+  );
+}

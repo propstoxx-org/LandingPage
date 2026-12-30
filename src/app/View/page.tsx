@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import "./page.css";
 
@@ -35,7 +34,7 @@ export default function ViewPage() {
   ];
 
   return (
-    <section className="view-section">
+    <section className="questions-section">
 
       <div className="view-header">
     

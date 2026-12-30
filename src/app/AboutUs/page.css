@@ -1,6 +1,10 @@
 .about {
-  --brand: #0f9d74;
-  --line: rgba(128, 128, 128, 0.22);
+  --brand: #e5232f;
+  --accent: #ff8a8f;
+  --line: rgba(255, 255, 255, 0.14);
+  --surface: rgba(255, 255, 255, 0.05);
+  --muted: #e4d3d4;
+  color: #fff;
   max-width: 1120px;
   margin: 0 auto;
   padding: 24px 20px 80px;
@@ -9,10 +13,10 @@
   line-height: 1.65;
 }
 .about h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.08; letter-spacing: -0.03em; margin: 12px 0 20px; }
-.about h1 em { font-style: normal; color: #5ee6b8; }
+.about h1 em { font-style: normal; color: var(--accent); }
 .about h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; margin: 0 0 28px; }
 .about h3 { font-size: 1.2rem; margin: 0 0 8px; }
-.about p { margin: 0; max-width: 52ch; }
+.about p { margin: 0; max-width: 52ch; color: var(--muted); }
 
 .about-hero {
   display: grid;
@@ -21,37 +25,37 @@
   padding: clamp(28px, 5vw, 64px) clamp(24px, 5vw, 64px) 0;
   border-radius: 28px;
   overflow: hidden;
-  color: #eef7f3;
-  background: radial-gradient(circle at 80% 0%, #17634d, transparent 55%), #0b1f1a;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle at 85% 0%, #9b111e, transparent 60%), #0a0506;
 }
 .about-copy { padding-bottom: clamp(28px, 5vw, 64px); }
 .about-copy > * { animation: about-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .about-copy > :nth-child(2) { animation-delay: 0.1s; }
 .about-copy > :nth-child(3) { animation-delay: 0.2s; }
 .about-copy > :nth-child(4) { animation-delay: 0.3s; }
-.about-tag { color: #5ee6b8; font-weight: 700; }
+.about .about-tag { color: var(--accent); font-weight: 700; }
 .about-btn {
   display: inline-flex;
   gap: 10px;
   margin-top: 28px;
   padding: 14px 24px;
   border-radius: 999px;
-  background: #5ee6b8;
-  color: #06231a;
+  background: #fff;
+  color: #8f0b14;
   font-weight: 700;
   text-decoration: none;
 }
 .about-btn span { transition: transform 0.2s; }
 .about-btn:hover span { transform: translateX(5px); }
-.about-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.about-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 .about-skyline { display: flex; align-items: flex-end; gap: 8px; min-height: 240px; }
 .about-skyline span {
   flex: 1;
   border-radius: 6px 6px 0 0;
   background:
-    repeating-linear-gradient(transparent 0 10px, #0b1f1a 10px 18px),
-    linear-gradient(#5ee6b8, #17634d);
+    repeating-linear-gradient(transparent 0 10px, #0a0506 10px 18px),
+    linear-gradient(#ff4d57, #6e0a12);
   transform-origin: bottom;
   animation: about-build 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
@@ -70,6 +74,7 @@
   padding: 32px 28px;
   border: 1px solid var(--line);
   border-radius: 20px;
+  background: var(--surface);
   animation: about-rise 0.6s ease-out backwards;
   transition: translate 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
@@ -83,9 +88,9 @@
   transform-origin: left;
   transition: transform 0.35s;
 }
-.about-card:hover { translate: 0 -6px; border-color: var(--brand); box-shadow: 0 18px 40px rgba(15, 157, 116, 0.18); }
+.about-card:hover { translate: 0 -6px; border-color: var(--accent); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
 .about-card:hover::before { transform: scaleX(1); }
-.about-num { display: block; margin-bottom: 16px; font-size: 2.5rem; font-weight: 800; color: var(--brand); }
+.about-num { display: block; margin-bottom: 16px; font-size: 2.5rem; font-weight: 800; color: var(--accent); }
 
 @supports (animation-timeline: view()) {
   .about-card, .about h2 {
@@ -106,12 +111,15 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   font-weight: 600;
+  background: var(--surface);
   transition: translate 0.2s, border-color 0.2s;
 }
-.about-chips li:hover { translate: 0 -3px; border-color: var(--brand); }
+.about-chips li:hover { translate: 0 -3px; border-color: var(--accent); }
 
-/* Cream background, full width, only on the About page */
-body:has(.about) { background: #faf6ec; color: #1f2a26; }
-.about { color: #1f2a26; }
-.about .about-hero { color: #eef7f3; }
-.about-card { background: #fffdf7; }
+
+/* Black-to-red background, only on the About page */
+body:has(.about) {
+  background: linear-gradient(180deg, #000 0%, #1c0508 35%, #46080f 70%, #7a0c16 100%);
+  background-color: #000;
+  color: #fff;
+}

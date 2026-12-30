@@ -1,9 +1,8 @@
-
 import "./page.css";
 
 export default function Different() {
   return (
-    <section className="view-section">
+    <section className="different-section">
 
       {/* Header */}
       <div className="section-header">
