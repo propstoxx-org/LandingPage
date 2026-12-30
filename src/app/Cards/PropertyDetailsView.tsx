@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ImageSlider, type Property } from "./PropertyCard";
 import "./PropertyDetailsView.css";
 
@@ -51,6 +51,7 @@ function Stat({ label, value }: { label: string; value: unknown }) {
 export default function PropertyDetailsView({
   property: p, images, priceText, place, favouriteButton, onBack,
 }: Props) {
+  const [zoom, setZoom] = useState("");
   const more = Object.entries(p).filter(([k, v]) => !SKIP.includes(k) && show(v));
   const b = p.builder;
   const units: any[] = Array.isArray(p.projectUnits) ? p.projectUnits : [];
@@ -61,6 +62,17 @@ export default function PropertyDetailsView({
     ...images,
     ...assets.filter((a) => a?.type !== "floorPlan").map((a) => a.url).filter(webUrl),
   ]));
+  // floor plans: match each one to its unit; unmatched ones are listed separately
+  const plans: string[] = assets.filter((a) => a?.type === "floorPlan").map((a) => a.url).filter(webUrl);
+  const unitImages = units.map((u) => {
+    const own = [u.floorPlanUrl, u.floorPlan?.url, u.imageUrl, u.image?.url, u.image].filter(webUrl);
+    const matched = assets
+      .filter((a) => (a?.unitId && a.unitId === u.id) || (a?.unitType && a.unitType === u.unitType))
+      .map((a) => a.url)
+      .filter(webUrl);
+    return Array.from(new Set([...own, ...matched]));
+  });
+  const otherPlans = plans.filter((url) => !unitImages.some((list) => list.includes(url)));
   const coords = p.location?.lat && p.location?.lng ? `${p.location.lat},${p.location.lng}` : "";
   const address = plain(p.address) || place;
 
@@ -68,14 +80,20 @@ export default function PropertyDetailsView({
     <div className="pd-shell">
       <div className="pd-topbar pc2-details-topbar">
         <button type="button" className="pd-btn" onClick={onBack} aria-label="Back">←</button>
-        <div className="pd-heading">
-          <h1>{p.name || "Untitled Property"}</h1>
+        <div className="pd-heading ">
+          <h1 >{p.name || "Untitled Property"}</h1>
           <span className="pd-price">{priceText}</span>
         </div>
         <div className="pd-fav">{favouriteButton}</div>
       </div>
 
-      <div className="pd">
+      <div
+        className="pd"
+        onClick={(e) => {
+          const el = e.target;
+          if (el instanceof HTMLImageElement) setZoom(el.currentSrc || el.src);
+        }}
+      >
         <ImageSlider images={slides} alt={p.name || "Property"} className="pd-slider" />
 
         {has(p.reraNumber) && (
@@ -84,8 +102,8 @@ export default function PropertyDetailsView({
 
         <div className="pd-card pd-box">
         <Section title="Overview">
-          <div className="pd-row pd-wrap">
-            <Stat label="Name" value={p.name} />
+          <div className="pd-row pd-wrap bp">
+            <Stat  label="Name" value={p.name} />
             <Stat label="Project Type" value={p.type} />
             
             <Stat label="Price" value={priceText} />
@@ -146,11 +164,17 @@ export default function PropertyDetailsView({
 
         {p.description && <Section title="About the project"><div className="pd-card">{plain(p.description)}</div></Section>}
 
-        {units.length > 0 && (
+        {(units.length > 0 || otherPlans.length > 0) && (
           <Section title="Units">
             <div className="pd-row">
               {units.map((u, i) => (
                 <div className="pd-card pd-unit" key={`${u.unitType}-${i}`}>
+                  {unitImages[i].map((url) => (
+                    <button type="button" className="pd-plan" key={url} aria-label={`Open ${plain(u.unitType)} image`}
+                      onClick={() => setZoom(url)}>
+                      <img src={url} alt={`${plain(u.unitType)} floor plan`} />
+                    </button>
+                  ))}
                   <div>
                     <b>{plain(u.unitType)}</b>
                     <div className="pd-price">{cr(u.minPrice)} – {cr(u.maxPrice)}</div>
@@ -161,6 +185,7 @@ export default function PropertyDetailsView({
                 </div>
               ))}
             </div>
+            
           </Section>
         )}
 
@@ -187,6 +212,18 @@ export default function PropertyDetailsView({
         </div>
       </div>
 
+      {zoom && (
+        <dialog
+          className="pd-zoom"
+          ref={(d) => { if (d && !d.open) d.showModal(); }}
+          onClose={() => setZoom("")}
+          onClick={(e) => e.currentTarget.close()}
+          aria-label="Image viewer"
+        >
+          <button type="button" className="pd-btn" aria-label="Close">✕</button>
+          <img src={zoom} alt={p.name || "Property"} />
+        </dialog>
+      )}
     </div>
   );
 }

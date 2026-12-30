@@ -31,7 +31,10 @@
   padding: 16px max(16px, calc((100% - 1100px) / 2));
 }
 
-.pd > * { flex: none; min-width: 0; }
+.pd>* {
+  flex: none;
+  min-width: 0;
+}
 
 .pd-topbar {
   display: flex;
@@ -42,10 +45,22 @@
   background: var(--card);
 }
 
-.pd-heading { flex: 1; min-width: 0; }
-.pd-topbar h1 { font-size: 18px; }
-.pd-topbar .pd-price { font-size: 14px; }
-.pd-fav { flex: none; }
+.pd-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.pd-topbar h1 {
+  font-size: 18px;
+}
+
+.pd-topbar .pd-price {
+  font-size: 14px;
+}
+
+.pd-fav {
+  flex: none;
+}
 
 .pd-shell h1 {
   font-size: clamp(22px, 4vw, 32px);
@@ -206,24 +221,163 @@
 .pd-dialog>*+* {
   margin-top: 14px;
 }
+
 /* Full width, 30px left and right */
-.pd-shell .pd { padding: 16px 30px; }
-.pd-shell .pd-topbar, .pd-shell .pd-bar { padding-left: 30px; padding-right: 30px; }
-.pd-shell .pd-wrap { flex-wrap: wrap; }
+.pd-shell .pd {
+  padding: 16px 30px;
+}
+
+.pd-shell .pd-topbar,
+.pd-shell .pd-bar {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.pd-shell .pd-wrap {
+  flex-wrap: wrap;
+}
 
 /* Top image slider */
-.pd-shell .pd > .pd-slider { flex: none; width: 100%; height: clamp(240px, 55vh, 520px); border-radius: 16px; overflow: hidden; }
+.pd-shell .pd>.pd-slider {
+  flex: none;
+  width: 100%;
+  height: clamp(240px, 55vh, 520px);
+  border-radius: 16px;
+  overflow: hidden;
+}
 
-.pd-shell .pd { padding-bottom: 30px; }
+.pd-shell .pd {
+  padding-bottom: 30px;
+}
 
 /* Screen-height slider, 30px left and right (from .pd padding) */
-.pd-shell .pd > .pd-slider { height: calc(100vh - 100px); height: calc(100dvh - 100px); min-height: 300px; max-height: none; background: #111; }
-.pd-shell .pd-slider .pc2-slider-track, .pd-shell .pd-slider .pc2-slider-track img { height: 100%; }
-.pd-shell .pd-slider .pc2-slider-track img { object-fit: contain; transform: none; }
+.pd-shell .pd>.pd-slider {
+  height: calc(100vh - 100px);
+  height: calc(100dvh - 100px);
+  min-height: 300px;
+  max-height: none;
+  background: #111;
+}
 
-.pd-shell .pd-green { background: #e3f6e8; color: #12733a; font-weight: 700; }
+.pd-shell .pd-slider .pc2-slider-track,
+.pd-shell .pd-slider .pc2-slider-track img {
+  height: 100%;
+}
+
+.pd-shell .pd-slider .pc2-slider-track img {
+  object-fit: contain;
+  transform: none;
+}
+
+.pd-shell .pd-green {
+  background: #e3f6e8;
+  color: #12733a;
+  font-weight: 700;
+}
 
 /* One box holding all details */
-.pd-shell .pd-box { display: flex; flex-direction: column; gap: 22px; padding: 20px; }
-.pd-shell .pd-box .pd-card { padding: 0; border: 0; background: transparent; }
-.pd-shell .pd-map { flex-basis: 100%; width: 100%; height: 340px; border: 0; border-radius: 12px; }
+.pd-shell .pd-box {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 20px;
+}
+
+.pd-shell .pd-box .pd-card {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pd-shell .pd-map {
+  flex-basis: 100%;
+  width: 100%;
+  height: 340px;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* Each section in its own cream box */
+.pd-shell .pd-box {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  gap: 16px;
+}
+
+.pd-shell .pd-box>section {
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid #eadfc4;
+  border-radius: 16px;
+  background: #fdf6e3;
+}
+
+/* Strong black block headings */
+.pd-shell section h2 {
+  margin-bottom: 14px;
+  color: #000;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+/* Unit boxes with images */
+.pd-shell .pd-box .pd-unit {
+  flex-wrap: wrap;
+  padding: 14px;
+  border: 1px solid #eadfc4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.pd-shell .pd-plan {
+  flex: none;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.pd-shell .pd-plan img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.pd-shell .pd img {
+  cursor: zoom-in;
+}
+
+/* Full-page image viewer */
+.pd-shell .pd-zoom {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: #000;
+}
+
+.pd-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+
+.pd-shell .pd-zoom .pd-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* Unit-style border on every item */
+.pd-shell .pd-box .pd-card {
+  padding: 14px;
+  border: 1px solid #eadfc4;
+  border-radius: 12px;
+  background: #fff;
+}
