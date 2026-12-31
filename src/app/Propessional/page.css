@@ -13,9 +13,7 @@
   margin-top: -4%;
 }
 
-/* ================================
-   HERO SECTION
-================================ */
+
 
 .carousel-section {
   position: relative;
@@ -812,11 +810,11 @@
 }
 
 .home-search {
-  position: fixed;
+  position:absolute;
   z-index: 50;
-  left: 50%;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
+  left: 38%;
+  bottom: calc(78px + env(safe-area-inset-bottom, 70px));
+  transform: translateX(-38%);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -846,7 +844,7 @@
   background: transparent;
   color: #161821;
   font: inherit;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .home-search button {
