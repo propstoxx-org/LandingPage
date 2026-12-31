@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import "./BuilderProfile.css";
-import PropertiesLoading from "../components/PropertiesLoading"
+import PropertiesLoading from "../components/PropertiesLoading" ;
 const label = (k: string) => k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
 const show = (v: unknown) => (Array.isArray(v) ? v.join(", ") : String(v ?? ""));
 

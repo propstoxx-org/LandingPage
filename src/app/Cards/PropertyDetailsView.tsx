@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ImageSlider, type Property } from "./PropertyCard";
+import { amenties } from "../service/PrpertyServices";
 import "./PropertyDetailsView.css";
-
+import "./PropertyAmenities.css";
 type Props = {
   property: Property;
   images: string[];
@@ -48,6 +49,22 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function Stat({ label, value }: { label: string; value: unknown }) {
   return <div className="pd-card"><small>{label}</small><b>{value === 0 ? 0 : text(value)}</b></div>;
 }
+type Amenity = { id?: string; name: string; icon?: string };
+
+// "icon:pool" is a Hugeicons name; other icons are image links
+function AmenityIcon({ icon }: { icon?: string }) {
+  const [failed, setFailed] = useState(false);
+  const name = icon?.match(/^icon:([a-z0-9-]+)$/)?.[1];
+  if (name) {
+    const mask = `url(https://api.iconify.design/hugeicons/${name}.svg) center / contain no-repeat`;
+    return <span className="pd-amenity-icon pd-amenity-mask" style={{ mask, WebkitMask: mask }} aria-hidden="true" />;
+  }
+  if (webUrl(icon) && !failed) {
+    return <img className="pd-amenity-icon" src={icon} alt="" loading="lazy" style={{ pointerEvents: "none" }} onError={() => setFailed(true)} />;
+  }
+  return <span className="pd-amenity-icon" aria-hidden="true">✓</span>;
+}
+
 export default function PropertyDetailsView({
   property: p, images, priceText, place, favouriteButton, onBack,
 }: Props) {
@@ -55,7 +72,19 @@ export default function PropertyDetailsView({
   const more = Object.entries(p).filter(([k, v]) => !SKIP.includes(k) && show(v));
   const b = p.builder;
   const units: any[] = Array.isArray(p.projectUnits) ? p.projectUnits : [];
-  const amenities: any[] = Array.isArray(p.amenities) ? p.amenities : [];
+  const [fetched, setFetched] = useState<{ id: string; list: Amenity[] }>();
+  const id = String(p.id ?? "");
+  useEffect(() => {
+    if (!id) return;
+    let active = true;
+    amenties(id)
+      .then((data) => {
+        if (active && Array.isArray(data?.amenities)) setFetched({ id, list: data.amenities });
+      })
+      .catch((err) => console.error("Amenities error:", err));
+    return () => { active = false; };
+  }, [id]);
+  const amenities: any[] = fetched?.id === id ? fetched.list : Array.isArray(p.amenities) ? p.amenities : [];
   const assets: any[] = Array.isArray(p.assets) ? p.assets : [];
   // every image except floor plans goes into the slider
   const slides = Array.from(new Set([
@@ -101,21 +130,6 @@ export default function PropertyDetailsView({
         )}
 
         <div className="pd-card pd-box">
-        <Section title="Overview">
-          <div className="pd-row pd-wrap bp">
-            <Stat  label="Name" value={p.name} />
-            <Stat label="Project Type" value={p.type} />
-            
-            <Stat label="Price" value={priceText} />
-            <Stat label="Land Area Arce" value={p.landAreaSqft/43560 } />
-            <Stat label="Status" value={p.status} />
-            <Stat label="Price" value={priceText} />
-            
-            <Stat label="City" value={p.city} />
-            
-          </div>
-        </Section>
-
         {b && (
           <Section title="Project by">
             <div className="pd-card pd-between">
@@ -140,6 +154,17 @@ export default function PropertyDetailsView({
             </div>
           </Section>
         )}
+
+        <Section title="Overview">
+          <div className="pd-row pd-wrap">
+            <Stat label="Name" value={p.name} />
+            <Stat label="Project Type" value={p.projectType || p.type} />
+            <Stat label="Price" value={priceText} />
+            <Stat label="Land Area (Acres)" value={p.landAreaSqft ? (Number(p.landAreaSqft) / 43560).toFixed(2) : null} />
+            <Stat label="Status" value={p.status} />
+            <Stat label="City" value={p.city} />
+          </div>
+        </Section>
 
         <Section title="Details of project">
           <div className="pd-row">
@@ -185,18 +210,19 @@ export default function PropertyDetailsView({
                 </div>
               ))}
             </div>
-            
           </Section>
         )}
 
         <Section title="Amenities">
           {amenities.length ? (
-            <div className="pd-row pd-amen">
-              {amenities.map((a, i) => {
-                const [icon, name] = Array.isArray(a) ? a : [a?.icon ?? "✓", a?.name ?? a];
-                return <div className="pd-card" key={i}><span aria-hidden="true">{icon}</span>{plain(name)}</div>;
-              })}
-            </div>
+            <ul className="pd-amenities">
+              {amenities.map((a, i) => (
+                <li className="pd-amenity" key={a?.id ?? i}>
+                  <AmenityIcon icon={a?.icon} />
+                  <span>{plain(a?.name ?? a)}</span>
+                </li>
+              ))}
+            </ul>
           ) : (
             <div className="pd-card">Amenity details are not available yet.</div>
           )}

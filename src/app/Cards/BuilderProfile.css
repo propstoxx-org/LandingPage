@@ -18,6 +18,7 @@ body:has(.bp) {
 }
 
 .bp button,
+.bp .button,
 .bp-actions a {
     justify-self: start;
     padding: 10px 18px;

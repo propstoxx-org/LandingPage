@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   Pause,
   Play,
+  Search,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import "./page.css";
@@ -63,6 +64,12 @@ export default function ProfessionalPage() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(true);
 const router = useRouter();
+  const [place, setPlace] = useState("");
+
+  const handleSearch = () => {
+    const value = place.trim();
+    router.push(value ? `/propertySearch?location=${encodeURIComponent(value)}` : "/propertySearch");
+  };
 
   const handleOrder = () => {
     router.push('/FeaturedProjects/');
@@ -278,6 +285,21 @@ const router = useRouter();
           </div>
         </div>
       </section>
+
+      {/* FIXED SEARCH BAR */}
+      <div className="home-search" role="search">
+        <Search size={20} aria-hidden="true" />
+        <input
+          type="search"
+          value={place}
+          onChange={(e) => setPlace(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+          placeholder="Search by location"
+          aria-label="Search properties by location"
+          enterKeyHint="search"
+        />
+        <button type="button" onClick={handleSearch}>Search</button>
+      </div>
     </main>
   );
 }

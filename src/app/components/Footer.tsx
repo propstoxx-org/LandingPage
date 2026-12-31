@@ -1,6 +1,4 @@
-
 "use client";
-
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useSyncExternalStore } from "react";
@@ -33,8 +31,8 @@ export default function Footer() {
             <Image
               src={getPublicAssetPath("/images/Propstoxx.png")}
               alt="Propstoxx Advisors"
-              width={500}
-              height={500}
+              width={800}
+              height={800}
               priority
               className="footer-logo-image"
             />

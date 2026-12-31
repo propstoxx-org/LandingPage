@@ -1,318 +1,251 @@
+
+/* ================================
+   PROPS TOXX - WHITE FOOTER
+================================ */
+
 .footer {
-  width: 100%;
   position: relative;
   overflow: hidden;
-  box-sizing: border-box;
-
-  background: linear-gradient(
-    120deg,
-    #050505 0%,
-    #100508 40%,
-    #39070d 72%,
-    #700d18 100%
-  );
-
-  color: #ffffff;
-  padding: 65px 7% 0;
+  background: #fff;
+  color: #1f2937;
+  padding: 75px 7% 0;
+  border-top: 1px solid #e5e7eb;
 }
 
-/* Main container */
-
+/* Main footer container */
 .footer-container {
-  width: 100%;
-  max-width: 1240px;
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
   margin: 0 auto;
-
   display: grid;
-  grid-template-columns: 1.8fr 1fr 1fr;
-  gap: 90px;
-
-  padding-bottom: 55px;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 55px;
+  padding-bottom: 65px;
 }
 
-/* ==========================================
-   BRAND SECTION
-========================================== */
-
+/* Brand section */
 .footer-brand {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: 20px;
 }
 
 /* Logo */
-
-.footer-brand .logo-mark {
-  display: inline-flex;
+.logo-mark {
+  width: 205px;
+  height: 75px;
+  display: flex;
   align-items: center;
-  justify-content: center;
-
-  width: 190px;
-  height: 68px;
-
-  padding: 10px 20px;
-  margin-bottom: 23px;
-
-  background: #ffffff;
-  border-radius: 10px;
-
-  box-sizing: border-box;
-  isolation: isolate;
+  justify-content: flex-start;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .footer-logo-image {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: left center;
+  filter: none;
+  mix-blend-mode: normal;
 }
 
+/* Brand description */
 .footer-brand p {
-  max-width: 370px;
-
-  margin: 0 0 25px;
-
-  color: #dfcfd1;
+  max-width: 330px;
+  color: #6b7280;
   font-size: 14px;
-  font-weight: 400;
-  line-height: 1.9;
-  letter-spacing: 0.15px;
+  line-height: 1.8;
+  margin: 0;
 }
 
-/* ==========================================
-   EXPLORE BUTTON
-========================================== */
-
+/* Footer CTA */
 .footer-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 13px;
-
-  padding: 13px 23px;
-
-  border: 1px solid #ffffff;
-  border-radius: 6px;
-
-  background: #ffffff;
-  color: #780d18;
-
+  gap: 9px;
+  padding: 12px 22px;
+  background: #b91c1c;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  border-radius: 7px;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-
-  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
   transition: all 0.3s ease;
 }
 
-.footer-cta span {
-  font-size: 17px;
-  transition: transform 0.3s ease;
-}
-
 .footer-cta:hover {
-  background: #ffe8ea;
-  border-color: #ffe8ea;
-  transform: translateY(-3px);
+  background: #991b1b;
+  border-color: #991b1b;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(185, 28, 28, 0.18);
 }
 
-.footer-cta:hover span {
-  transform: translate(3px, -3px);
-}
-
-/* ==========================================
-   FOOTER NAVIGATION COLUMNS
-========================================== */
-
+/* Footer columns */
 .footer-column {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: 15px;
 }
-
-/* Column headings */
 
 .footer-column h3 {
-  position: relative;
-
-  margin: 5px 0 26px;
-
-  color: #ffffff;
-  font-size: 17px;
+  color: #111827;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.3px;
+  margin: 0 0 8px;
+  letter-spacing: 0.2px;
 }
-
-/* Small heading underline */
-
-.footer-column h3::after {
-  content: "";
-
-  display: block;
-
-  width: 32px;
-  height: 2px;
-
-  margin-top: 11px;
-
-  background: #d94b58;
-  border-radius: 5px;
-}
-
-/* Navigation links */
 
 .footer-column a {
-  display: inline-block;
-
-  margin-bottom: 16px;
-
-  color: #dfcfd1;
-
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-
+  color: #6b7280;
+  font-size: 13px;
   text-decoration: none;
-
-  transition:
-    color 0.25s ease,
-    transform 0.25s ease;
+  transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .footer-column a:hover {
-  color: #ff9299;
-  transform: translateX(4px);
+  color: #b91c1c;
+  transform: translateX(3px);
 }
 
-/* ==========================================
-   FOOTER BOTTOM
-========================================== */
-
+/* Footer divider */
 .footer-bottom {
-  width: 100%;
-  max-width: 1240px;
-
-  min-height: 75px;
-
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
   margin: 0 auto;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.17);
-
+  min-height: 75px;
+  padding: 20px 0;
+  border-top: 1px solid #e5e7eb;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: 20px;
 }
 
 .footer-bottom p {
-  margin: 0;
-
-  color: #dfcfd1;
+  color: #9ca3af;
   font-size: 12px;
-  line-height: 1.6;
+  margin: 0;
 }
 
+/* Made with section */
 .footer-made {
-  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6b7280;
+  font-size: 12px;
 }
 
-/* ==========================================
-   ACCESSIBILITY
-========================================== */
-
-.footer a:focus-visible,
-.footer button:focus-visible {
-  outline: 2px solid #ff9299;
-  outline-offset: 4px;
+.footer-made span {
+  color: #dc2626;
 }
 
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
+/* Social links */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-@media (max-width: 900px) {
-  .footer {
-    padding: 55px 5% 0;
-  }
+.footer-socials a {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  transition: all 0.25s ease;
+}
 
+.footer-socials a:hover {
+  color: #b91c1c;
+  border-color: #b91c1c;
+  background: #fff7f7;
+  transform: translateY(-3px);
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1024px) {
   .footer-container {
     grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 35px;
-  }
-
-  .footer-brand p {
-    max-width: 310px;
+    gap: 40px;
   }
 }
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .footer {
-    padding: 42px 22px 0;
+    padding: 55px 6% 0;
   }
 
   .footer-container {
-    grid-template-columns: 1fr;
-    gap: 35px;
-
-    padding-bottom: 35px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 25px;
+    padding-bottom: 45px;
   }
 
-  .footer-brand .logo-mark {
-    width: 165px;
-    height: 60px;
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 
-  .footer-brand p {
-    max-width: 100%;
-    font-size: 13px;
-  }
-
-  .footer-column h3 {
-    margin-bottom: 20px;
-  }
-
-  .footer-column a {
-    margin-bottom: 13px;
+  .logo-mark {
+    width: 185px;
+    height: 65px;
   }
 
   .footer-bottom {
-    min-height: auto;
-
-    padding: 20px 0;
-
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
-
-    gap: 8px;
-  }
-
-  .footer-bottom p {
-    font-size: 11px;
-    text-align: left;
-  }
-
-  .footer-made {
-    text-align: left;
+    padding: 22px 0;
   }
 }
 
-/* ==========================================
-   SMALL MOBILE
-========================================== */
-
-@media (max-width: 380px) {
+@media (max-width: 480px) {
   .footer {
-    padding-left: 17px;
-    padding-right: 17px;
+    padding: 45px 20px 0;
   }
 
-  .footer-cta {
-    padding: 12px 18px;
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 18px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-column h3 {
+    font-size: 14px;
+  }
+
+  .footer-column a {
     font-size: 12px;
+  }
+
+  .footer-bottom {
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer *,
+  .footer *::before,
+  .footer *::after {
+    transition: none !important;
+    transform: none !important;
   }
 }

@@ -1,5 +1,6 @@
 import api from "../lib/axios";
 import apiBaseUrl from "../lib/apiBaseUrl";
+import { UUID } from "crypto";
 
 export const getPopularProjects = async () => {
   if (!apiBaseUrl) {
@@ -77,5 +78,42 @@ export const removeFavouriteProject = async (projectId: string | number) => {
 
   const response = await api.delete(`/api/projects/favourites/${projectId}`);
 
+  return response.data;
+};
+
+
+// Keeps autocomplete for known values, but still accepts any other string
+type Suggest<T extends string> = T | (string & {});
+
+export interface AdvancedSearchPayload {
+  query?: string;
+  latitude?: number;
+  longitude?: number;
+  radius?: number;
+  projectType?: string;
+  developerCategory?: string;
+  constructionType?: string;
+  segment?: string;
+  status?: string;
+  minPrice?: number;
+  maxPrice?: number;
+}
+
+export const AdvancedSearch = async (payload: AdvancedSearchPayload) => {
+  if (!apiBaseUrl) {
+    throw new Error("NEXT_PUBLIC_API_BASE_URL is missing");
+  }
+
+  const response = await api.post("/api/projects/search/advanced", payload);
+  return response.data;
+};
+export interface item {
+  id:UUID;
+}
+ export const amenties = async (id: string) => {
+  if (!apiBaseUrl) {
+    throw new Error("NEXT_PUBLIC_API_BASE_URL is missing");
+  }
+  const response = await api.get(`/api/projects/${encodeURIComponent(id)}`);
   return response.data;
 };
