@@ -117,3 +117,29 @@ export interface item {
   const response = await api.get(`/api/projects/${encodeURIComponent(id)}`);
   return response.data;
 };
+
+export interface NearbySearchPayload {
+  query?: string;
+  latitude?: number;
+  longitude?: number;
+  radius?: number;
+}
+export const NearByProject=async (payload: NearbySearchPayload) => {
+  if (!apiBaseUrl) {
+    throw new Error("NEXT_PUBLIC_API_BASE_URL is missing");
+  } 
+  const response=await api.post("/api/projects/nearby", payload);
+  return response.data;
+};
+async function getPlaceName(latitude: number, longitude: number) {
+  const res = await fetch(
+    `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
+  );
+  if (!res.ok) return "Current location";
+
+  const a = (await res.json()).address ?? {};
+  const area = a.suburb || a.neighbourhood || a.village || a.town;
+  const city = a.city || a.state_district;
+
+  return [area, city].filter(Boolean).join(", ") || "Current location";
+}

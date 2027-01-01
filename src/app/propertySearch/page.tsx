@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -211,6 +210,12 @@ function SearchBar({
 
   const requestId = useRef(0);
 
+  const [suggestions, setSuggestions] = useState<Prediction[]>([]);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const [inSheet, setInSheet] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
   const [applied, setApplied] = useState<
     Record<string, string>
   >({});
@@ -270,16 +275,19 @@ function SearchBar({
   // Cancel any older location lookup.
   const stopSuggesting = () => {
     requestId.current += 1;
+    window.clearTimeout(timer.current);
+    setSuggestions([]);
+    setActive(-1);
   };
 
-  // Location API is called only after the user presses Enter.
+  // Used for suggestions while typing and when Enter is pressed.
   const fetchLocation = async (
     input: string
   ): Promise<Prediction[]> => {
     const response = await fetch(
       `https://photon.komoot.io/api/?q=${encodeURIComponent(
         input
-      )}&limit=5&lang=en`
+      )}&limit=5&lang=en&bbox=68.1,6.5,97.4,35.7`
     );
 
     if (!response.ok) {
@@ -293,12 +301,30 @@ function SearchBar({
     return parsePhotonResults(result);
   };
 
-  // Keep the location input editable.
-  // Do not fetch or display suggestions while typing.
+  // Show suggestions shortly after the user stops typing.
   const type = (value: string) => {
     setTyped(value);
     setLocationError("");
     stopSuggesting();
+    setOpen(true);
+
+    const query = value.trim();
+
+    if (query.length >= 3) {
+      const currentRequest = requestId.current;
+
+      timer.current = window.setTimeout(async () => {
+        try {
+          const results = await fetchLocation(query);
+
+          if (currentRequest === requestId.current) {
+            setSuggestions(results);
+          }
+        } catch (err) {
+          console.error("Location suggestion error:", err);
+        }
+      }, 350);
+    }
 
     if (!value.trim() && location) {
       onLocationChange(undefined);
@@ -314,6 +340,7 @@ function SearchBar({
       longitude: prediction.longitude,
     };
 
+    stopSuggesting();
     onLocationChange(next);
     setTyped(null);
     setLocationError("");
@@ -382,6 +409,7 @@ function SearchBar({
   useEffect(() => {
     return () => {
       requestId.current += 1;
+      window.clearTimeout(timer.current);
     };
   }, []);
 
@@ -409,10 +437,30 @@ function SearchBar({
             autoComplete="off"
             spellCheck={false}
             onChange={(event) => type(event.target.value)}
+            onFocus={() => {
+              setInSheet(false);
+              setOpen(true);
+            }}
+            onBlur={() => setOpen(false)}
             onKeyDown={(event) => {
-              if (event.key === "Enter") {
+              const count = open ? suggestions.length : 0;
+
+              if (event.key === "ArrowDown" && count) {
                 event.preventDefault();
-                void submit();
+                setActive((active + 1) % count);
+              } else if (event.key === "ArrowUp" && count) {
+                event.preventDefault();
+                setActive(active <= 0 ? count - 1 : active - 1);
+              } else if (event.key === "Escape" && count) {
+                event.preventDefault();
+              } else if (event.key === "Enter") {
+                event.preventDefault();
+
+                if (count && active >= 0) {
+                  choose(suggestions[active]);
+                } else {
+                  void submit();
+                }
               }
             }}
           />
@@ -433,6 +481,52 @@ function SearchBar({
             </svg>
           </button>
         </div>
+
+        {open && !inSheet && suggestions.length > 0 && (
+          <div style={{ position: "relative" }}>
+            <ul
+              aria-label="Location suggestions"
+              style={{
+                position: "absolute",
+                top: 6,
+                left: 0,
+                right: 0,
+                zIndex: 100,
+                margin: 0,
+                padding: 6,
+                listStyle: "none",
+                background: "#fff",
+                border: "1px solid #ddd",
+                borderRadius: 14,
+                boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)",
+              }}
+            >
+              {suggestions.map((item, index) => (
+                <li key={`${item.placeId}-${index}`}>
+                  <button
+                    type="button"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => choose(item)}
+                    style={{
+                      width: "100%",
+                      padding: "11px 12px",
+                      border: 0,
+                      borderRadius: 8,
+                      background: index === active ? "#fdecee" : "transparent",
+                      color: "#161821",
+                      font: "inherit",
+                      fontSize: 14,
+                      textAlign: "left",
+                      cursor: "pointer",
+                    }}
+                  >
+                    📍 {item.text}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       {locationError && (
@@ -448,6 +542,11 @@ function SearchBar({
         ref={sheet}
         className="sb-sheet"
         aria-label="Apply filters"
+        onClose={() => {
+          stopSuggesting();
+          setTyped(null);
+          setLocationError("");
+        }}
       >
         <header>
           <b>APPLY FILTERS</b>
@@ -465,14 +564,58 @@ function SearchBar({
         <div className="sb-body">
           <span className="sb-label">Location</span>
 
+          <input
+            type="search"
+            className="sb-field"
+            value={typed ?? location?.name ?? ""}
+            placeholder="Type a location"
+            aria-label="Filter location"
+            autoComplete="off"
+            spellCheck={false}
+            onChange={(event) => type(event.target.value)}
+            onFocus={(event) => {
+              setInSheet(true);
+              setOpen(true);
+              event.target.select();
+            }}
+            onBlur={() => setOpen(false)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && suggestions.length) {
+                event.preventDefault();
+                stopSuggesting();
+              } else if (event.key === "Enter") {
+                event.preventDefault();
+                void submit();
+              }
+            }}
+          />
+
+          {open &&
+            inSheet &&
+            suggestions.map((item, index) => (
+              <button
+                type="button"
+                className="sb-field"
+                key={`${item.placeId}-${index}`}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => choose(item)}
+              >
+                <span style={{ textAlign: "left" }}>{item.text}</span>
+              </button>
+            ))}
+
+          {locationError && (
+            <p className="property-search-error" role="alert">
+              {locationError}
+            </p>
+          )}
+
           <button
             type="button"
             className="sb-field"
             onClick={() => void selectCurrentLocation()}
           >
-            <span>
-              📍 {location?.name ?? "Select location"}
-            </span>
+            <span>📍 Use current location</span>
             <span>›</span>
           </button>
 

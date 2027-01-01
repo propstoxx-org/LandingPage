@@ -48,8 +48,8 @@ body:has(.bp) {
 
 .bp-card small {
     display: block;
-    color: #6f675e;
-    font-size: 11px;
+    color: #c12202;
+    font-size: 18px;
     text-transform: uppercase;
 }
 

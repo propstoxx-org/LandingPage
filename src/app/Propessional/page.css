@@ -883,3 +883,13 @@
     padding: 0 18px;
   }
 }
+
+/* Mobile only: search bar at bottom of first screen, scrolls with the page */
+@media (max-width: 760px) {
+  .home-search {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -360px;
+  }
+}

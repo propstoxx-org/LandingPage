@@ -68,7 +68,7 @@
   height: 100%;
   max-width: none;
   object-fit: contain;
-  filter: brightness(1.15);
+  filter: contrast(1.02) saturate(1.06);
   mix-blend-mode: multiply;
 }
 

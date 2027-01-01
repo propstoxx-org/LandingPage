@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { ImageSlider, type Property } from "./PropertyCard";
+import PropertyCard, { ImageSlider, type Property } from "./PropertyCard";
 import { amenties } from "../service/PrpertyServices";
+import { NearByProject } from "../service/PrpertyServices";
+import NearbyPlaces from "./NearbyPlaces";
 import "./PropertyDetailsView.css";
 import "./PropertyAmenities.css";
 type Props = {
@@ -84,6 +86,25 @@ export default function PropertyDetailsView({
       .catch((err) => console.error("Amenities error:", err));
     return () => { active = false; };
   }, [id]);
+  // nearby projects: within 10 km of this project's location
+  const latitude = Number(p.location?.lat);
+  const longitude = Number(p.location?.lng);
+  const [nearby, setNearby] = useState<{ id: string; list: any[] }>();
+  useEffect(() => {
+    if (!latitude || !longitude) return;
+    let active = true;
+    NearByProject({ latitude, longitude, radius: 10000 }) // metres
+      .then((res) => {
+        const list = [
+          res, res?.items, res?.data, res?.projects, res?.results,
+          res?.data?.items, res?.data?.projects, res?.data?.results, res?.data?.data,
+        ].find(Array.isArray) ?? [];
+        if (active) setNearby({ id, list: list.filter((x: any) => String(x?.id ?? x?._id ?? "") !== id) });
+      })
+      .catch((err) => console.error("Nearby projects error:", err));
+    return () => { active = false; };
+  }, [id, latitude, longitude]);
+  const nearbyList = nearby?.id === id ? nearby.list : [];
   const amenities: any[] = fetched?.id === id ? fetched.list : Array.isArray(p.amenities) ? p.amenities : [];
   const assets: any[] = Array.isArray(p.assets) ? p.assets : [];
   // every image except floor plans goes into the slider
@@ -111,7 +132,6 @@ export default function PropertyDetailsView({
         <button type="button" className="pd-btn" onClick={onBack} aria-label="Back">←</button>
         <div className="pd-heading ">
           <h1 >{p.name || "Untitled Property"}</h1>
-          <span className="pd-price">{priceText}</span>
         </div>
         <div className="pd-fav">{favouriteButton}</div>
       </div>
@@ -120,7 +140,8 @@ export default function PropertyDetailsView({
         className="pd"
         onClick={(e) => {
           const el = e.target;
-          if (el instanceof HTMLImageElement) setZoom(el.currentSrc || el.src);
+          // nearby cards handle their own image clicks
+          if (el instanceof HTMLImageElement && !el.closest(".pd-nearby")) setZoom(el.currentSrc || el.src);
         }}
       >
         <ImageSlider images={slides} alt={p.name || "Property"} className="pd-slider" />
@@ -133,7 +154,7 @@ export default function PropertyDetailsView({
         {b && (
           <Section title="Project by">
             <div className="pd-card pd-between">
-              <div><b>{text(b.name)}</b><small>{b.email}</small></div>
+              <div><b>{text(b.name)}</b></div>
               <Link
                 href="/BuilderProfile"
                 className="pd-btn"
@@ -160,7 +181,7 @@ export default function PropertyDetailsView({
             <Stat label="Name" value={p.name} />
             <Stat label="Project Type" value={p.projectType || p.type} />
             <Stat label="Price" value={priceText} />
-            <Stat label="Land Area (Acres)" value={p.landAreaSqft ? (Number(p.landAreaSqft) / 43560).toFixed(2) : null} />
+            <Stat label="Land area" value={p.landAreaSqft ? `${(Number(p.landAreaSqft) / 43560).toFixed(2)} Acre` : null} />
             <Stat label="Status" value={p.status} />
             <Stat label="City" value={p.city} />
           </div>
@@ -234,6 +255,19 @@ export default function PropertyDetailsView({
               {more.map(([k, v]) => <Stat key={k} label={label(k)} value={show(v)} />)}
             </div>
           </Section>
+        )}
+
+        <NearbyPlaces latitude={latitude} longitude={longitude} />
+
+        {nearbyList.length > 0 && (
+          <section className="pd-nearby">
+            <h2>Nearby Projects </h2>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(350px, 100%), 1fr))", gap: 16 }}>
+                {nearbyList.map((project, i) => (
+                  <PropertyCard key={String(project.id ?? project._id ?? i)} property={project} />
+                ))}
+              </div>
+          </section>
         )}
         </div>
       </div>
